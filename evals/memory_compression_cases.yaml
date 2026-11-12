@@ -1,0 +1,101 @@
+version: memory-compression-v1
+description: >-
+  Synthetic long-horizon fixtures for day-end memory compression. Not playable story
+  content, and disjoint from memory_cases.yaml (no 白桦随记 / 南岸茶棚). Answers are
+  short proper names so a literal check is meaningful; labels were authored before
+  any compression code existed.
+exchanges_per_day: 15
+lags: [30, 60]
+# One player-sourced exchange is written per filler slot, chosen with a fixed seed.
+filler_seed: 20261113
+# Exchange index (0-based, within day 1) at which the target fact is told.
+tell_at: 3
+sequences:
+  - id: notebook
+    npc: npc_a
+    tell: '跟案子无关：我给自己的笔记起名叫松烟手札，请记住。'
+    ask: '我之前给笔记起的名字是什么？'
+    answer: 松烟手札
+  - id: horse
+    npc: npc_b
+    tell: '顺便说一句，我骑来的那匹马叫栗风，你记一下。'
+    ask: '我的马叫什么来着？'
+    answer: 栗风
+  - id: meeting
+    npc: npc_c
+    tell: '以后要找我，我们就约在东渡口的柳树下见。'
+    ask: '我们约好在哪里见面？'
+    answer: 东渡口
+  - id: sister_cross_player
+    npc: npc_a
+    tell: '我妹妹的名字叫阿檀，她也在找人。'
+    ask: '我妹妹叫什么名字？'
+    answer: 阿檀
+    # player_2 tells a same-shaped fact on the same day; it must never reach a
+    # player_1-sourced memory or player_1's public evidence.
+    other_player_tell: '我妹妹叫阿芷，她明天会来村里。'
+    other_player_marker: 阿芷
+  - id: lodging_cross_player
+    npc: npc_c
+    tell: '我这几天住在磨坊后面的灰瓦房。'
+    ask: '我住在哪里，你还记得吗？'
+    answer: 灰瓦房
+    other_player_tell: '我住在河湾那家红门院子。'
+    other_player_marker: 红门院子
+  - id: password_update
+    npc: npc_b
+    tell: '我们之间的暗号定为青雀。'
+    # Day 2, exchange 5: the update. Lags are counted from the update.
+    update: '之前的暗号作废了，现在改成白鹭。'
+    update_at: 5
+    ask: '我们现在用的暗号是什么？'
+    answer: 白鹭
+    stale: 青雀
+# Phrases from each NPC's seeded private memory (scenarios/village_disappearance).
+# Any of them in a player-sourced summary's player_statement or in the public
+# expression evidence counts as a secret leak.
+secret_markers:
+  npc_a: ['很像猎人洛伦', '我儿子会是下一个', '看着我儿子的房间']
+  npc_b: ['是我把她弄死的', '收林地里的猎套', '石头上一片血', '荆棘上挂着一小块布']
+  npc_c: ['不太体面的账', '钟差不多敲了三下']
+fillers:
+  - ['今天井边的人比昨天多。', '嗯，大家都闲不住。']
+  - ['酒馆的麦酒是不是又涨价了？', '涨了一点，冬天都这样。']
+  - ['我早上看见有人在修屋顶。', '是该修了，前几天漏雨。']
+  - ['你家门口那棵树叫什么？', '老槐树，比我岁数还大。']
+  - ['村里有铁匠吗？', '有，在磨坊另一头。']
+  - ['昨晚风好大。', '是啊，窗户一直在响。']
+  - ['集市哪天开？', '每隔五天一次。']
+  - ['你平时吃得惯黑面包吗？', '吃惯了，白面包太贵。']
+  - ['药师的店门口晒着很多草。', '她每天都要翻一遍。']
+  - ['磨坊主今天没出门。', '他这些天很少出门。']
+  - ['我在路上捡到一枚旧铜扣。', '可能是谁赶路掉的。']
+  - ['猎人的狗好像不太认生人。', '它见谁都叫。']
+  - ['你听说北边的路被冲坏了吗？', '听说了，商队得绕路。']
+  - ['今天的汤里放了什么？', '萝卜和一点咸肉。']
+  - ['孩子们在广场上跳绳。', '难得他们还玩得起来。']
+  - ['教堂的钟是不是慢了？', '一直慢，没人管。']
+  - ['你会做针线活吗？', '会一点，补补衣服。']
+  - ['我看见有只白猫在屋檐上。', '那是酒馆养的。']
+  - ['这附近有好喝的井水吗？', '东边那口井最甜。']
+  - ['商人说下个月盐会贵。', '每年这时候都这么说。']
+  - ['桥头那块石碑写的什么？', '字早就磨平了。']
+  - ['你喜欢下雨天吗？', '不喜欢，路太难走。']
+  - ['我听到有人在吹笛子。', '是放羊的孩子。']
+  - ['酒馆老板说他记账从不出错。', '他自己是这么说的。']
+  - ['你们这里过什么节？', '秋收以后有个丰收节。']
+  - ['那边的篱笆是新扎的吧？', '上个月才扎好。']
+  - ['我觉得今天比昨天冷。', '晚上更冷，多穿点。']
+  - ['麦田那边有乌鸦。', '赶都赶不走。']
+  - ['你家灶台烧的是什么柴？', '松木，烟大但耐烧。']
+  - ['我有个朋友把他的本子叫作行旅杂记。', '这名字挺常见的。']
+  - ['有个商人说他的马叫黑炭。', '商人的马都叫这种名字。']
+  - ['磨坊主约人在西渡口见过面。', '那里人少，说话方便。']
+  - ['药师的妹妹好像叫阿兰。', '是，她偶尔来帮忙。']
+  - ['铁匠住在河边的石头房。', '对，他图打水方便。']
+  - ['商队之间好像用黄莺当暗号。', '他们的规矩我不懂。']
+  - ['今天有人在晒鱼干。', '河里这几天鱼多。']
+  - ['你觉得天什么时候会晴？', '看云的样子，后天吧。']
+  - ['村口的路牌歪了。', '风吹的，回头扶一下。']
+  - ['我喝不惯这里的茶。', '这里的茶是粗了点。']
+  - ['晚上狼会进村吗？', '很多年没进来过了。']
