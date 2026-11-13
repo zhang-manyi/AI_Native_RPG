@@ -13,6 +13,13 @@ completion, grounding and rejection coverage did not justify promotion. Both
 `retain_dialogue_evidence` and `filtered_dialogue_evidence` remain off by default.
 See the linked report for raw requests, missing outputs, assistant review and commands.
 
+Day-end compression of per-turn memories has its own frozen protocol,
+[MEMORY_COMPRESSION.md](MEMORY_COMPRESSION.md), and
+[2026-11-13 review](reports/2026-11-13-memory-compression/review.md). Stored episodic
+memories fell from 70.2 to 16.5 per NPC at lag 60 with no added leaks, but Hashing
+recall lost one probe at each lag and a replaced password was retrieved stale.
+`memory_compaction` remains off by default.
+
 ## Fixed dataset
 
 `memory_cases.yaml` contains 24 event groups, with two questions per group. All

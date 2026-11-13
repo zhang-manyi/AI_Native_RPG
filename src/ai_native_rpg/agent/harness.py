@@ -28,6 +28,7 @@ from __future__ import annotations
 import json
 import time
 import uuid
+from collections import deque
 from pathlib import Path
 from typing import Any
 
@@ -35,7 +36,7 @@ from pydantic import BaseModel, Field
 
 from ..llm.base import LLMClient, Message, ToolCall
 from ..schemas.agent_trace import AgentTrace, TraceStep
-from ..schemas.memory import EpisodicMemory, MemoryRetrievalResult
+from ..schemas.memory import EpisodicMemory, MemoryRetrievalResult, WorkingMemoryItem
 from ..schemas.npc_agent import AgentPlan, NPCAgentResponse, NPCState
 from ..schemas.world_state import ActionProposal
 from ..world.manager import WorldStateManager
@@ -45,6 +46,7 @@ from .expression import (
     assemble_rewrite_evidence,
     public_action_result,
 )
+from .memory_compaction import compact_before
 from .memory_store import MemoryStore
 from .tools import ToolError, ToolRegistry
 
@@ -147,6 +149,7 @@ class Harness:
         filtered_dialogue_evidence: bool = False,
         grounded_rewrite: bool = False,
         public_expression: bool = False,
+        working_memory_turns: int = 0,
     ) -> None:
         self._npc = npc_state
         self._manager = manager
@@ -169,6 +172,13 @@ class Harness:
         ):
             raise ValueError("public expression must be evaluated separately from older variants")
         self._public_expression = public_expression
+        # Experimental, off by default: the last N exchanges with the same player, so a
+        # follow-up like 刚才那个呢 has a referent. Per player, so one player's turns
+        # never reach another's prompt; not persisted (docs/06 §Memory, Working Memory).
+        if working_memory_turns < 0:
+            raise ValueError("working_memory_turns must be >= 0")
+        self._working_memory_turns = working_memory_turns
+        self._working: dict[str, deque[WorkingMemoryItem]] = {}
 
     def state_snapshot(self) -> dict[str, Any]:
         """The persona and current agent state, for developer inspection."""
@@ -323,6 +333,23 @@ class Harness:
     ) -> None:
         """Keep authored exchanges in this NPC's memory without a model call."""
         self._reflect(observation, dialogue, self._npc.npc_id, [], player_id=player_id)
+
+    def compact_memory(self, *, day: int) -> TraceStep:
+        """Fold reflections from before ``day`` into summaries (agent/memory_compaction).
+
+        Called at a day boundary. Never raises: a failure keeps the originals and is
+        reported in the returned step.
+        """
+        return compact_before(
+            self._memory, self._llm, self._prompts.load("memory_compaction.txt"), day=day
+        )
+
+    def recent_exchanges(self, player_id: str) -> list[dict[str, str]]:
+        """The working-memory window for ``player_id``, oldest first."""
+        return [
+            {"role": item.role, "content": item.content}
+            for item in self._working.get(player_id, ())
+        ]
 
     def classify_option(
         self, text: str, options: list[dict[str, str]]
@@ -617,6 +644,14 @@ class Harness:
         player_id: str | None = None,
     ) -> None:
         start = time.perf_counter()
+        if player_id is not None and self._working_memory_turns > 0:
+            window = self._working.setdefault(
+                player_id, deque(maxlen=2 * self._working_memory_turns)
+            )
+            window.append(
+                WorkingMemoryItem(role="player", content=self._clip_reflection(observation))
+            )
+            window.append(WorkingMemoryItem(role="npc", content=self._clip_reflection(dialogue)))
         day = self._manager.snapshot().time_day
         self._memory.add_episodic(
             EpisodicMemory(
@@ -714,7 +749,12 @@ class Harness:
                         "character": identity,
                         "player_question": observation,
                         "allowed_evidence": evidence,
-                    },
+                    }
+                    | (
+                        {"recent_exchanges": self.recent_exchanges(player_id)}
+                        if self.recent_exchanges(player_id)
+                        else {}
+                    ),
                     ensure_ascii=False,
                 ),
             ),
@@ -732,10 +772,25 @@ class Harness:
         context = self._context_block(retrieval, player_id)
         beat = self._narrative_block(narrative_event)
         options = self._option_block(event_options)
+        recent = self._recent_block(player_id)
         return [
             Message(role="system", content=f"{system}\n\n{self._persona_block()}"),
-            Message(role="user", content=f"{context}{beat}{options}\n\n玩家说：{observation}"),
+            Message(
+                role="user",
+                content=f"{context}{beat}{options}{recent}\n\n玩家说：{observation}",
+            ),
         ]
+
+    def _recent_block(self, player_id: str) -> str:
+        """The working-memory window, or nothing, so N=0 leaves the prompt unchanged."""
+        recent = self.recent_exchanges(player_id)
+        if not recent:
+            return ""
+        lines = [
+            f"- {'玩家' if item['role'] == 'player' else '我'}：{item['content']}"
+            for item in recent
+        ]
+        return "\n\n【最近的对话】\n" + "\n".join(lines)
 
     @staticmethod
     def _validated_option(

@@ -62,6 +62,15 @@ def _as_bool(raw: str | None, *, default: bool = False) -> bool:
     return raw.strip().lower() in _TRUTHY
 
 
+def _as_int(raw: str | None, *, default: int = 0) -> int:
+    """A non-negative int, or ``default`` for blank or malformed input (stays off)."""
+    try:
+        value = int((raw or "").strip())
+    except ValueError:
+        return default
+    return value if value >= 0 else default
+
+
 def _clean(raw: str | None) -> str | None:
     """Normalise an env value, treating blank as absent.
 
@@ -110,6 +119,17 @@ class Settings(BaseModel):
     public_expression: bool = Field(
         default=True,
         description="Use the public-expression boundary in real interactive game sessions",
+    )
+    memory_compaction: bool = Field(
+        default=False,
+        description="Experimental: fold each day's per-turn memories into summaries at the "
+        "day boundary. Off; see evals/reports/2026-11-13-memory-compression/review.md",
+    )
+    working_memory_turns: int = Field(
+        default=0,
+        ge=0,
+        description="Experimental: recent exchanges with the same player shown to planning "
+        "and expression. 0 is off",
     )
     api_key: SecretStr | None = Field(
         default=None, description="the provider's API key; None means 'no real backend available'"
@@ -172,6 +192,8 @@ class Settings(BaseModel):
             base_url=base_url or DEFAULT_BASE_URL,
             model=model or DEFAULT_MODEL,
             judge_model=judge_model,
+            memory_compaction=_as_bool(layered.get("MEMORY_COMPACTION")),
+            working_memory_turns=_as_int(layered.get("WORKING_MEMORY_TURNS")),
             # Nothing to call means mock regardless of what was asked.
             use_mock=True if not usable else _as_bool(layered.get("USE_MOCK_LLM")),
         )

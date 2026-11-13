@@ -67,8 +67,9 @@ class BudgetExceeded(RuntimeError):
 class RecordingTransport(httpx.BaseTransport):
     """Count every wire attempt (including reparses); never persist headers/URLs."""
 
-    def __init__(self, *, max_requests=32, max_seconds=240, inner=None):
+    def __init__(self, *, max_requests=32, max_seconds=240, inner=None, max_output_tokens=600):
         self.inner = inner or httpx.HTTPTransport(retries=0)
+        self.max_output_tokens = max_output_tokens
         self.max_requests = max_requests
         self.max_seconds = max_seconds
         self.started = time.monotonic()
@@ -80,7 +81,7 @@ class RecordingTransport(httpx.BaseTransport):
         if time.monotonic() - self.started >= self.max_seconds:
             raise BudgetExceeded("elapsed budget exhausted before next request")
         body = json.loads(request.content)
-        body["max_tokens"] = 600
+        body["max_tokens"] = self.max_output_tokens
         headers = dict(request.headers)
         headers.pop("content-length", None)
         bounded = httpx.Request(

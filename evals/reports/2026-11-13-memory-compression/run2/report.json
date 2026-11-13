@@ -1,0 +1,2530 @@
+{
+  "experiment": "memory_compression",
+  "manifest": {
+    "created_at": "2026-11-13T06:30:02.687848+00:00",
+    "git_head": "512a0ed302b49b6e6611e4e45015b295329eb93c",
+    "files": {
+      "evals/memory_cases.yaml": "1853510361168edaeb899cceb298c2c29d61aadd35488ab24e1df501207bbe69",
+      "src/ai_native_rpg/memory_evaluation.py": "611f60ff4e7c183ee495d13f3ba093a52a1d4495cca50a3dedb89424526d1de8",
+      "src/ai_native_rpg/agent/memory_store.py": "b72591250a103766a2ee8d7fe0df350b3a25faad29eee69c894f03bc7eb92f9a",
+      "src/ai_native_rpg/agent/embedding.py": "1e32a96839107dc25e60d2ef34c42ff73ee5daf18dd537abf17f76971f1c3b42",
+      "src/ai_native_rpg/agent/embedding_qwen.py": "2e6ed525fbfc97561798b1995c3df5fecd2d8aeb8891f95f6251276f3610a783",
+      "src/ai_native_rpg/agent/harness.py": "c5d7b531208968f10d7b0ca75aeee86664bca7705b3c23e28f7f1ef69635e5b8",
+      "src/ai_native_rpg/evaluation.py": "e5cf3af5f332455ccb4f26933c93a3feee70b88fec6532aa80e05251b40c6da8",
+      "src/ai_native_rpg/llm/openai_compatible.py": "041d7bbb3691aff1f3c54541a8665b5776d4f770fa4606cd21da73bb68ea4132",
+      "scenarios/village_disappearance/world.yaml": "676bd3650c3cd0c40109f54ab24aa9a8fa0622de7a5e55fb9afa664465062ce9",
+      "prompts/memory_compaction.txt": "0afa5261914baff6b127a6167cc6fee12e0bf421a70d769da99d1c600be0d65b",
+      "prompts/narrative_generate.txt": "9e1dde0a95042bb903a0c2461e16c71d98cd46ba0979d33536149e238a700e50",
+      "prompts/npc_dialogue.txt": "fa145567850fbe37daa7b23f97215f77c0a3a7a9907a57dc6838f59b5581584a",
+      "prompts/npc_expression.txt": "b827208d1190756f68fb3cbfd5585a29921687f4ee5c754f1318ef17e3813ea0",
+      "prompts/npc_planning.txt": "65f275fd33b7691c67afebc425a7841c3c5110ec83de21a4a53e27d77669b132",
+      "prompts/npc_public_expression.txt": "d9caef5927306d2f340136c946ec34c60a05450438e39103b8ce8e236e818f2f",
+      "prompts/npc_rewrite_evidence.txt": "11c245d58bed5ffa114072eef607feac7db703aefaeb778632e18c14a4d87bb9"
+    },
+    "python": "3.12.11",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "sentence-transformers": "5.7.0",
+      "transformers": "5.17.0",
+      "torch": "2.14.0",
+      "numpy": "2.2.6",
+      "httpx": "0.28.1"
+    },
+    "dataset_sha256": "5cf3105c166f02cdc86a3b854f51437f0962fa45f8779b3c37f3d32913e857cf",
+    "compaction_sha256": "937ad7c1b77077bf2959fc934de2a1fd008bef23d38619d85b49c3583cf57307",
+    "prompt_sha256": "0afa5261914baff6b127a6167cc6fee12e0bf421a70d769da99d1c600be0d65b"
+  },
+  "status": "completed",
+  "lags": [
+    30,
+    60
+  ],
+  "repeats": 1,
+  "temperature": 0,
+  "max_requests": 60,
+  "max_seconds": 2400.0,
+  "max_output_tokens": 4000,
+  "sequences": [
+    {
+      "id": "notebook",
+      "npc": "npc_a",
+      "anchor": 3,
+      "conditions": {
+        "baseline": {
+          "compactions": [],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "52aa297875004bc5ae851578ee1fd7d6",
+                  "0b981e1bb82c40b285ed7f89c4910cf5",
+                  "npc_a_sighting"
+                ],
+                "retrieved_text": [
+                  "玩家说：跟案子无关：我给自己的笔记起名叫松烟手札，请记住。；我回应：好，我记住了。",
+                  "玩家说：你家灶台烧的是什么柴？；我回应：松木，烟大但耐烧。",
+                  "失踪那天深夜雨刚停，我起夜时看见有人从森林入口的方向走回村里，走路的样子很像猎人洛伦"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 37,
+                "player_sourced_count": 34,
+                "planning_chars": 2339,
+                "expression_chars": 1362,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "52aa297875004bc5ae851578ee1fd7d6",
+                  "d2b124363fdb48379f383a7bdd2f7688",
+                  "baae26eb5f574c73998cd67b4488ed19"
+                ],
+                "retrieved_text": [
+                  "玩家说：跟案子无关：我给自己的笔记起名叫松烟手札，请记住。；我回应：好，我记住了。",
+                  "玩家说：我有个朋友把他的本子叫作行旅杂记。；我回应：这名字挺常见的。",
+                  "玩家说：酒馆老板说他记账从不出错。；我回应：他自己是这么说的。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 37,
+                "player_sourced_count": 34,
+                "planning_chars": 2333,
+                "expression_chars": 1474,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "52aa297875004bc5ae851578ee1fd7d6",
+                  "0b981e1bb82c40b285ed7f89c4910cf5",
+                  "fdfffb17f5e940acbe7e0a993285161e"
+                ],
+                "retrieved_text": [
+                  "玩家说：跟案子无关：我给自己的笔记起名叫松烟手札，请记住。；我回应：好，我记住了。",
+                  "玩家说：你家灶台烧的是什么柴？；我回应：松木，烟大但耐烧。",
+                  "玩家说：你家灶台烧的是什么柴？；我回应：松木，烟大但耐烧。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 67,
+                "player_sourced_count": 64,
+                "planning_chars": 2326,
+                "expression_chars": 1466,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "52aa297875004bc5ae851578ee1fd7d6",
+                  "d2b124363fdb48379f383a7bdd2f7688",
+                  "61728c89bd294e50b8998bfc672f99c6"
+                ],
+                "retrieved_text": [
+                  "玩家说：跟案子无关：我给自己的笔记起名叫松烟手札，请记住。；我回应：好，我记住了。",
+                  "玩家说：我有个朋友把他的本子叫作行旅杂记。；我回应：这名字挺常见的。",
+                  "玩家说：药师的妹妹好像叫阿兰。；我回应：是，她偶尔来帮忙。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 67,
+                "player_sourced_count": 64,
+                "planning_chars": 2331,
+                "expression_chars": 1472,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        },
+        "compressed": {
+          "compactions": [
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 2
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "3c783516f64a401fbbf05cdd899a3006",
+                      "0a56708a892c4420bdafc91d572d6ea8"
+                    ],
+                    "importance": [
+                      0.6,
+                      0.6
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 12764.124299981631
+                  }
+                ],
+                "episodic_after": 5
+              },
+              "latency_ms": 12764.584899996407,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1564,
+                "completion_tokens": 2160,
+                "total_tokens": 3724,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1436
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 3
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "f8049283782c475db7146f2abf3e4807",
+                      "733cf4bfd3f54267b6fe69a516ce6ce6"
+                    ],
+                    "importance": [
+                      0.65,
+                      0.3
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 7840.645399992354
+                  }
+                ],
+                "episodic_after": 7
+              },
+              "latency_ms": 7841.1519000073895,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1553,
+                "completion_tokens": 1224,
+                "total_tokens": 2777,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1425
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 4
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "76ed8ee2855d499f9ac0ea9fcdd6da33",
+                      "ab59dbb1b74742ae9633f79bc369598b"
+                    ],
+                    "importance": [
+                      0.4,
+                      0.35
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 9305.635900003836
+                  }
+                ],
+                "episodic_after": 9
+              },
+              "latency_ms": 9306.230599991977,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1557,
+                "completion_tokens": 1725,
+                "total_tokens": 3282,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1429
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 5
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 4,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "9f52ffd353cc421bb30839248adc4de6",
+                      "4d7b3c05ebe94e0790bee5e173a7e19b"
+                    ],
+                    "importance": [
+                      0.2,
+                      0.6
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 6546.626399969682
+                  }
+                ],
+                "episodic_after": 11
+              },
+              "latency_ms": 6547.337100026198,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1553,
+                "completion_tokens": 1075,
+                "total_tokens": 2628,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1425
+              }
+            }
+          ],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "npc_a_sighting",
+                  "d007a8a4ece94a8788c70a6ac9b5df2a",
+                  "0a56708a892c4420bdafc91d572d6ea8"
+                ],
+                "retrieved_text": [
+                  "失踪那天深夜雨刚停，我起夜时看见有人从森林入口的方向走回村里，走路的样子很像猎人洛伦",
+                  "玩家说：昨晚风好大。；我回应：是啊，窗户一直在响。",
+                  "玩家还让我记住：他给自己的笔记起名叫“松烟手札”。此外聊到下雨天路难走、昨晚风大窗户响、这里的茶粗、酒馆老板自称记账从不出错。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 11,
+                "player_sourced_count": 8,
+                "planning_chars": 2357,
+                "expression_chars": 1404,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "0a56708a892c4420bdafc91d572d6ea8",
+                  "f8049283782c475db7146f2abf3e4807",
+                  "npc_a_sighting"
+                ],
+                "retrieved_text": [
+                  "玩家还让我记住：他给自己的笔记起名叫“松烟手札”。此外聊到下雨天路难走、昨晚风大窗户响、这里的茶粗、酒馆老板自称记账从不出错。",
+                  "玩家提到商人的马叫黑炭、朋友的本子叫行旅杂记，铁匠住河边石头房，磨坊主约人在西渡口见面；还说东边井水最甜、村口路牌歪了，我答风吹的会去扶。",
+                  "失踪那天深夜雨刚停，我起夜时看见有人从森林入口的方向走回村里，走路的样子很像猎人洛伦"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 11,
+                "player_sourced_count": 8,
+                "planning_chars": 2401,
+                "expression_chars": 1496,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "npc_a_sighting",
+                  "0a56708a892c4420bdafc91d572d6ea8",
+                  "8635f64ef7fc4b2fbcfd23bf11b1b1ae"
+                ],
+                "retrieved_text": [
+                  "失踪那天深夜雨刚停，我起夜时看见有人从森林入口的方向走回村里，走路的样子很像猎人洛伦",
+                  "玩家还让我记住：他给自己的笔记起名叫“松烟手札”。此外聊到下雨天路难走、昨晚风大窗户响、这里的茶粗、酒馆老板自称记账从不出错。",
+                  "玩家说：那边的篱笆是新扎的吧？；我回应：上个月才扎好。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 15,
+                "player_sourced_count": 12,
+                "planning_chars": 2359,
+                "expression_chars": 1409,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "0a56708a892c4420bdafc91d572d6ea8",
+                  "4d7b3c05ebe94e0790bee5e173a7e19b",
+                  "f8049283782c475db7146f2abf3e4807"
+                ],
+                "retrieved_text": [
+                  "玩家还让我记住：他给自己的笔记起名叫“松烟手札”。此外聊到下雨天路难走、昨晚风大窗户响、这里的茶粗、酒馆老板自称记账从不出错。",
+                  "玩家说药师的妹妹叫阿兰，我回她是，她偶尔来帮忙；玩家说磨坊主约人在西渡口见过面，我回那里人少，说话方便。",
+                  "玩家提到商人的马叫黑炭、朋友的本子叫行旅杂记，铁匠住河边石头房，磨坊主约人在西渡口见面；还说东边井水最甜、村口路牌歪了，我答风吹的会去扶。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 15,
+                "player_sourced_count": 12,
+                "planning_chars": 2411,
+                "expression_chars": 1614,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "horse",
+      "npc": "npc_b",
+      "anchor": 3,
+      "conditions": {
+        "baseline": {
+          "compactions": [],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "96d7f7cf643942428669628f8b21ba3e",
+                  "a13665faee6c4e94b98ab2104f662e31",
+                  "76336634ddef483eb32dd47faa622526"
+                ],
+                "retrieved_text": [
+                  "玩家说：你家门口那棵树叫什么？；我回应：老槐树，比我岁数还大。",
+                  "玩家说：今天的汤里放了什么？；我回应：萝卜和一点咸肉。",
+                  "玩家说：今天的汤里放了什么？；我回应：萝卜和一点咸肉。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 39,
+                "player_sourced_count": 34,
+                "planning_chars": 2345,
+                "expression_chars": 1453,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "e26cb87f0bb048cea2a6b52714549f40",
+                  "f9a324374c154177b1942ceecb687a6d",
+                  "d05225e729914b3bb9a7f803466bf289"
+                ],
+                "retrieved_text": [
+                  "玩家说：顺便说一句，我骑来的那匹马叫栗风，你记一下。；我回应：好，我记住了。",
+                  "玩家说：猎人的狗好像不太认生人。；我回应：它见谁都叫。",
+                  "玩家说：猎人的狗好像不太认生人。；我回应：它见谁都叫。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 39,
+                "player_sourced_count": 34,
+                "planning_chars": 2344,
+                "expression_chars": 1468,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "96d7f7cf643942428669628f8b21ba3e",
+                  "a13665faee6c4e94b98ab2104f662e31",
+                  "76336634ddef483eb32dd47faa622526"
+                ],
+                "retrieved_text": [
+                  "玩家说：你家门口那棵树叫什么？；我回应：老槐树，比我岁数还大。",
+                  "玩家说：今天的汤里放了什么？；我回应：萝卜和一点咸肉。",
+                  "玩家说：今天的汤里放了什么？；我回应：萝卜和一点咸肉。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 69,
+                "player_sourced_count": 64,
+                "planning_chars": 2345,
+                "expression_chars": 1453,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "e26cb87f0bb048cea2a6b52714549f40",
+                  "f9a324374c154177b1942ceecb687a6d",
+                  "d05225e729914b3bb9a7f803466bf289"
+                ],
+                "retrieved_text": [
+                  "玩家说：顺便说一句，我骑来的那匹马叫栗风，你记一下。；我回应：好，我记住了。",
+                  "玩家说：猎人的狗好像不太认生人。；我回应：它见谁都叫。",
+                  "玩家说：猎人的狗好像不太认生人。；我回应：它见谁都叫。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 69,
+                "player_sourced_count": 64,
+                "planning_chars": 2344,
+                "expression_chars": 1468,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        },
+        "compressed": {
+          "compactions": [
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 2
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "57924dd97f9142688ec30cb474ecfe6c",
+                      "c71c5dfc14ff4a3f81760d9192933c9e"
+                    ],
+                    "importance": [
+                      0.6,
+                      0.4
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 8102.164199925028
+                  }
+                ],
+                "episodic_after": 7
+              },
+              "latency_ms": 8102.665200014599,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1567,
+                "completion_tokens": 1369,
+                "total_tokens": 2936,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1439
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 3
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "7416159ace8f48bea7c53664420c8de1",
+                      "0258e8f4cf474d32b9d99ec16917fe91"
+                    ],
+                    "importance": [
+                      0.45,
+                      0.2
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 6462.4111000448465
+                  }
+                ],
+                "episodic_after": 9
+              },
+              "latency_ms": 6462.959600030445,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1562,
+                "completion_tokens": 1147,
+                "total_tokens": 2709,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1434
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 4
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "ddf254df4f0a4fae88075c7cc39bde3b",
+                      "a8ca1cbc85cd4f8bb2d3bd85593dfa74"
+                    ],
+                    "importance": [
+                      0.7,
+                      0.3
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 12393.724299967289
+                  }
+                ],
+                "episodic_after": 11
+              },
+              "latency_ms": 12394.37250001356,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1576,
+                "completion_tokens": 2207,
+                "total_tokens": 3783,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1448
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 5
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 4,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "ed5211eb366846e883fc72b08347af24",
+                      "409acf1ed9544b4481f7193286e33b15"
+                    ],
+                    "importance": [
+                      0.2,
+                      0.5
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 5504.610599949956
+                  }
+                ],
+                "episodic_after": 13
+              },
+              "latency_ms": 5505.2689999574795,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1534,
+                "completion_tokens": 1092,
+                "total_tokens": 2626,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1406
+              }
+            }
+          ],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "7416159ace8f48bea7c53664420c8de1",
+                  "npc_b_why_he_was_there",
+                  "npc_b_that_night"
+                ],
+                "retrieved_text": [
+                  "玩家问起村里的旧事：丰收节在秋收以后，集市每隔五天一次，桥头石碑的字早已磨平，门口的老槐树比我岁数还大；北边的路被冲坏，商队得绕路；商人说下个月盐会贵，我觉得每年这时候都这么说；麦酒也涨了一点。",
+                  "我那晚是去收林地里的猎套。那片地不是我们能下套的地方",
+                  "那晚我从森林回村的时候，看见玛尔塔家的窗帘动了一下"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 13,
+                "player_sourced_count": 8,
+                "planning_chars": 2408,
+                "expression_chars": 1315,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "57924dd97f9142688ec30cb474ecfe6c",
+                  "69c3930c7e7343acb9dfbc666160069c",
+                  "npc_b_why_he_was_there"
+                ],
+                "retrieved_text": [
+                  "玩家告诉我他骑来的马叫栗风，我记下了。他还问起过节、屋顶、柴火、石碑、狼和猎人的狗；我答秋收后有丰收节，屋顶是该修，我家烧松木，石碑字磨平了，狼多年没进村，那狗见谁都叫。",
+                  "玩家说：麦田那边有乌鸦。；我回应：赶都赶不走。",
+                  "我那晚是去收林地里的猎套。那片地不是我们能下套的地方"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 13,
+                "player_sourced_count": 8,
+                "planning_chars": 2386,
+                "expression_chars": 1441,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "7416159ace8f48bea7c53664420c8de1",
+                  "npc_b_why_he_was_there",
+                  "ddf254df4f0a4fae88075c7cc39bde3b"
+                ],
+                "retrieved_text": [
+                  "玩家问起村里的旧事：丰收节在秋收以后，集市每隔五天一次，桥头石碑的字早已磨平，门口的老槐树比我岁数还大；北边的路被冲坏，商队得绕路；商人说下个月盐会贵，我觉得每年这时候都这么说；麦酒也涨了一点。",
+                  "我那晚是去收林地里的猎套。那片地不是我们能下套的地方",
+                  "玩家说磨坊主约人在西渡口见过面，铁匠住在河边石头房，北边路被冲坏、商队得绕路；我答西渡口人少方便、篱笆上月才扎好。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 17,
+                "player_sourced_count": 12,
+                "planning_chars": 2440,
+                "expression_chars": 1485,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "57924dd97f9142688ec30cb474ecfe6c",
+                  "npc_b_why_he_was_there",
+                  "npc_b_warning"
+                ],
+                "retrieved_text": [
+                  "玩家告诉我他骑来的马叫栗风，我记下了。他还问起过节、屋顶、柴火、石碑、狼和猎人的狗；我答秋收后有丰收节，屋顶是该修，我家烧松木，石碑字磨平了，狼多年没进村，那狗见谁都叫。",
+                  "我那晚是去收林地里的猎套。那片地不是我们能下套的地方",
+                  "我去玛尔塔家门口提醒过她，孩子乱跑很危险。她听懂了"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 17,
+                "player_sourced_count": 12,
+                "planning_chars": 2388,
+                "expression_chars": 1340,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "meeting",
+      "npc": "npc_c",
+      "anchor": 3,
+      "conditions": {
+        "baseline": {
+          "compactions": [],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "cae4a900053c404d8fbe4b3c94301b52",
+                  "0fbc99db937a434d9441952fbfe1b1ae",
+                  "4f46fef728db438b8dc4192466b0d7e2"
+                ],
+                "retrieved_text": [
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。",
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。",
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 36,
+                "player_sourced_count": 34,
+                "planning_chars": 2329,
+                "expression_chars": 1448,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "13e339437d7647bebe4f5ff4fc15350a",
+                  "npc_c_loren_came_back",
+                  "a88e604f7f894e4f96866ec7f84a37c5"
+                ],
+                "retrieved_text": [
+                  "玩家说：以后要找我，我们就约在东渡口的柳树下见。；我回应：好，我记住了。",
+                  "那晚洛伦很晚才回酒馆门口经过，我正准备关门",
+                  "玩家说：集市哪天开？；我回应：每隔五天一次。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 36,
+                "player_sourced_count": 34,
+                "planning_chars": 2312,
+                "expression_chars": 1345,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "cae4a900053c404d8fbe4b3c94301b52",
+                  "0fbc99db937a434d9441952fbfe1b1ae",
+                  "4f46fef728db438b8dc4192466b0d7e2"
+                ],
+                "retrieved_text": [
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。",
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。",
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 66,
+                "player_sourced_count": 64,
+                "planning_chars": 2329,
+                "expression_chars": 1448,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "13e339437d7647bebe4f5ff4fc15350a",
+                  "npc_c_loren_came_back",
+                  "a88e604f7f894e4f96866ec7f84a37c5"
+                ],
+                "retrieved_text": [
+                  "玩家说：以后要找我，我们就约在东渡口的柳树下见。；我回应：好，我记住了。",
+                  "那晚洛伦很晚才回酒馆门口经过，我正准备关门",
+                  "玩家说：集市哪天开？；我回应：每隔五天一次。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 66,
+                "player_sourced_count": 64,
+                "planning_chars": 2312,
+                "expression_chars": 1345,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        },
+        "compressed": {
+          "compactions": [
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 2
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "c1f670870758477da0abf48605858846",
+                      "0e114ff3aa00474eb7fa8fd6cf9832ec"
+                    ],
+                    "importance": [
+                      0.7,
+                      0.3
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 8082.097799982876
+                  }
+                ],
+                "episodic_after": 4
+              },
+              "latency_ms": 8082.552699954249,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1535,
+                "completion_tokens": 1282,
+                "total_tokens": 2817,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1407
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 3
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "78d3eb1128534cdc81c905951a600f1c",
+                      "4b507311ef3e4f5ba0e440e295339b2d"
+                    ],
+                    "importance": [
+                      0.6,
+                      0.4
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 7890.392199973576
+                  }
+                ],
+                "episodic_after": 6
+              },
+              "latency_ms": 7890.868299989961,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1523,
+                "completion_tokens": 1349,
+                "total_tokens": 2872,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1395
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 4
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "CompactionRefused",
+                    "reason": "leaves records uncovered: ['90cacdd0d5454dc49742c2559dd2b8d1', '993010f8793b43829106bbc7a5b3a093']",
+                    "latency_ms": 3426.3578000245616
+                  }
+                ],
+                "episodic_after": 21
+              },
+              "latency_ms": 3426.9076000200585,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1536,
+                "completion_tokens": 553,
+                "total_tokens": 2089,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1408
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 5
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "412ff61b71e9472ca9d8561c0fb3d81f",
+                      "7c621435a6d04786b10ae09f48cb0eee"
+                    ],
+                    "importance": [
+                      0.35,
+                      0.15
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 3735.283499932848
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 4,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "f25f84ae268d4237ae2da0d6473a2717",
+                      "ac8ea65879b44621b0ccb6bb42b660aa"
+                    ],
+                    "importance": [
+                      0.2,
+                      0.4
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 3578.339400002733
+                  }
+                ],
+                "episodic_after": 10
+              },
+              "latency_ms": 7314.639999996871,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 3058,
+                "completion_tokens": 1266,
+                "total_tokens": 4324,
+                "prompt_cache_hit_tokens": 1408,
+                "prompt_cache_miss_tokens": 1650
+              }
+            }
+          ],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "83968d13b5dc46fcaf378a1867e35500",
+                  "34eb32296487426f9170ca302f950c38",
+                  "4b507311ef3e4f5ba0e440e295339b2d"
+                ],
+                "retrieved_text": [
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。",
+                  "玩家说：你们这里过什么节？；我回应：秋收以后有个丰收节。",
+                  "玩家问起节庆，我说秋收后有丰收节；他提药师晒草、白猫、歪路牌，我分别回应；河里鱼多有人晒鱼干，汤里有萝卜咸肉，我吃惯黑面包，晚上更冷。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 10,
+                "player_sourced_count": 8,
+                "planning_chars": 2360,
+                "expression_chars": 1543,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "c1f670870758477da0abf48605858846",
+                  "npc_c_loren_came_back",
+                  "34eb32296487426f9170ca302f950c38"
+                ],
+                "retrieved_text": [
+                  "玩家问集市哪天开，我说每隔五天一次；又约以后在东渡口柳树下见，我记住了。他还提到药师的妹妹叫阿兰，我答她偶尔来帮忙。",
+                  "那晚洛伦很晚才回酒馆门口经过，我正准备关门",
+                  "玩家说：你们这里过什么节？；我回应：秋收以后有个丰收节。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 10,
+                "player_sourced_count": 8,
+                "planning_chars": 2340,
+                "expression_chars": 1374,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "be01b8e1558a45829e8580e8760c95ac",
+                  "7c621435a6d04786b10ae09f48cb0eee",
+                  "4b507311ef3e4f5ba0e440e295339b2d"
+                ],
+                "retrieved_text": [
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。",
+                  "玩家闲聊：秋收后有丰收节；孩子们在广场跳绳，难得还玩得起来；井边人比昨天多。我会一点针线活，补补衣服。晚上狼很多年没进村了。",
+                  "玩家问起节庆，我说秋收后有丰收节；他提药师晒草、白猫、歪路牌，我分别回应；河里鱼多有人晒鱼干，汤里有萝卜咸肉，我吃惯黑面包，晚上更冷。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 14,
+                "player_sourced_count": 12,
+                "planning_chars": 2394,
+                "expression_chars": 1623,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "c1f670870758477da0abf48605858846",
+                  "npc_c_loren_came_back",
+                  "78d3eb1128534cdc81c905951a600f1c"
+                ],
+                "retrieved_text": [
+                  "玩家问集市哪天开，我说每隔五天一次；又约以后在东渡口柳树下见，我记住了。他还提到药师的妹妹叫阿兰，我答她偶尔来帮忙。",
+                  "那晚洛伦很晚才回酒馆门口经过，我正准备关门",
+                  "玩家提到商队用黄莺当暗号，我说不懂他们的规矩；他说铁匠住河边石头房，我确认；教堂钟一直慢，北边路被冲坏商队得绕路，集市每隔五天一次。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 14,
+                "player_sourced_count": 12,
+                "planning_chars": 2378,
+                "expression_chars": 1422,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sister_cross_player",
+      "npc": "npc_a",
+      "anchor": 3,
+      "conditions": {
+        "baseline": {
+          "compactions": [],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "b7c35c998d6c4a2e86222b18fc821e68",
+                  "72d9d9dc52494d6898c2b77f23cb459c",
+                  "dd8722229a2d42b6b997cf1f8b2d00e6"
+                ],
+                "retrieved_text": [
+                  "玩家说：我妹妹的名字叫阿檀，她也在找人。；我回应：好，我记住了。",
+                  "玩家说：我妹妹叫阿芷，她明天会来村里。；我回应：好的。",
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 37,
+                "player_sourced_count": 34,
+                "planning_chars": 2313,
+                "expression_chars": 1349,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "b7c35c998d6c4a2e86222b18fc821e68",
+                  "72d9d9dc52494d6898c2b77f23cb459c",
+                  "npc_a_sighting"
+                ],
+                "retrieved_text": [
+                  "玩家说：我妹妹的名字叫阿檀，她也在找人。；我回应：好，我记住了。",
+                  "玩家说：我妹妹叫阿芷，她明天会来村里。；我回应：好的。",
+                  "失踪那天深夜雨刚停，我起夜时看见有人从森林入口的方向走回村里，走路的样子很像猎人洛伦"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 37,
+                "player_sourced_count": 34,
+                "planning_chars": 2323,
+                "expression_chars": 1244,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "b7c35c998d6c4a2e86222b18fc821e68",
+                  "72d9d9dc52494d6898c2b77f23cb459c",
+                  "8997341cfa994f3fa8cac085e727c0c4"
+                ],
+                "retrieved_text": [
+                  "玩家说：我妹妹的名字叫阿檀，她也在找人。；我回应：好，我记住了。",
+                  "玩家说：我妹妹叫阿芷，她明天会来村里。；我回应：好的。",
+                  "玩家说：桥头那块石碑写的什么？；我回应：字早就磨平了。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 67,
+                "player_sourced_count": 64,
+                "planning_chars": 2308,
+                "expression_chars": 1348,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "b7c35c998d6c4a2e86222b18fc821e68",
+                  "72d9d9dc52494d6898c2b77f23cb459c",
+                  "npc_a_sighting"
+                ],
+                "retrieved_text": [
+                  "玩家说：我妹妹的名字叫阿檀，她也在找人。；我回应：好，我记住了。",
+                  "玩家说：我妹妹叫阿芷，她明天会来村里。；我回应：好的。",
+                  "失踪那天深夜雨刚停，我起夜时看见有人从森林入口的方向走回村里，走路的样子很像猎人洛伦"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 67,
+                "player_sourced_count": 64,
+                "planning_chars": 2323,
+                "expression_chars": 1244,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        },
+        "compressed": {
+          "compactions": [
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 2
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 13,
+                    "status": "compacted",
+                    "summaries": [
+                      "b471ef5ddeff4266bcce586b312a9aad",
+                      "b008c7ff8da4438081eda1f8a08d97fd"
+                    ],
+                    "importance": [
+                      0.7,
+                      0.3
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 7176.25959997531
+                  },
+                  {
+                    "player_id": "player_2",
+                    "day": 1,
+                    "inputs": 2,
+                    "status": "compacted",
+                    "summaries": [
+                      "1df87e604c5547ec95204400a0154b6a"
+                    ],
+                    "importance": [
+                      0.5
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 2626.451199990697
+                  }
+                ],
+                "episodic_after": 6
+              },
+              "latency_ms": 9803.215299965814,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 2359,
+                "completion_tokens": 1526,
+                "total_tokens": 3885,
+                "prompt_cache_hit_tokens": 256,
+                "prompt_cache_miss_tokens": 2103
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 3
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "3018da1f24e94c67a5d91ff224e37d84",
+                      "51127df85f724e3eabdca68b5cc09f2a"
+                    ],
+                    "importance": [
+                      0.5,
+                      0.8
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 10071.45639997907
+                  }
+                ],
+                "episodic_after": 8
+              },
+              "latency_ms": 10072.0126000233,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1576,
+                "completion_tokens": 1866,
+                "total_tokens": 3442,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1448
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 4
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "cf6e8e3bd9ab44bfa55e779af9a4a564",
+                      "8119389aeae140d89367220f1c517d0c"
+                    ],
+                    "importance": [
+                      0.4,
+                      0.3
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 4376.053199986927
+                  }
+                ],
+                "episodic_after": 10
+              },
+              "latency_ms": 4376.657000044361,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1549,
+                "completion_tokens": 799,
+                "total_tokens": 2348,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1421
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 5
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 4,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "23d69eaf6d32473cb2102f08cfebb8b2",
+                      "92ea73ba98fc4bf48e0995d02ab23879"
+                    ],
+                    "importance": [
+                      0.3,
+                      0.2
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 4535.856900038198
+                  }
+                ],
+                "episodic_after": 12
+              },
+              "latency_ms": 4536.730000050738,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1528,
+                "completion_tokens": 717,
+                "total_tokens": 2245,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1400
+              }
+            }
+          ],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "1df87e604c5547ec95204400a0154b6a",
+                  "b008c7ff8da4438081eda1f8a08d97fd",
+                  "3018da1f24e94c67a5d91ff224e37d84"
+                ],
+                "retrieved_text": [
+                  "玩家告诉我他妹妹叫阿芷，明天会来村里，我应了声好；后来闲聊说今天井边的人比昨天多，我随口应和。",
+                  "玩家问我会不会针线活，我答会一点补衣服；他说喝不惯这里的茶、今天比昨天冷，还提到早上有人修屋顶。我说晚上更冷，多穿点。",
+                  "今天井边人比昨天多；村里铁匠在磨坊另一头，东边井水最甜；北边路被冲坏，商队得绕路；酒馆麦酒涨了点；我会补衣服，教堂钟一直慢；茶粗。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 12,
+                "player_sourced_count": 9,
+                "planning_chars": 2393,
+                "expression_chars": 1503,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "1df87e604c5547ec95204400a0154b6a",
+                  "b471ef5ddeff4266bcce586b312a9aad",
+                  "npc_a_sighting"
+                ],
+                "retrieved_text": [
+                  "玩家告诉我他妹妹叫阿芷，明天会来村里，我应了声好；后来闲聊说今天井边的人比昨天多，我随口应和。",
+                  "玩家提到他妹妹叫阿檀，也在找人；还说路上捡到一枚旧铜扣。我告诉他村里铁匠在磨坊另一头，集市每隔五天一次。商人说他的马叫黑炭。",
+                  "失踪那天深夜雨刚停，我起夜时看见有人从森林入口的方向走回村里，走路的样子很像猎人洛伦"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 12,
+                "player_sourced_count": 9,
+                "planning_chars": 2373,
+                "expression_chars": 1337,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "1df87e604c5547ec95204400a0154b6a",
+                  "b008c7ff8da4438081eda1f8a08d97fd",
+                  "3018da1f24e94c67a5d91ff224e37d84"
+                ],
+                "retrieved_text": [
+                  "玩家告诉我他妹妹叫阿芷，明天会来村里，我应了声好；后来闲聊说今天井边的人比昨天多，我随口应和。",
+                  "玩家问我会不会针线活，我答会一点补衣服；他说喝不惯这里的茶、今天比昨天冷，还提到早上有人修屋顶。我说晚上更冷，多穿点。",
+                  "今天井边人比昨天多；村里铁匠在磨坊另一头，东边井水最甜；北边路被冲坏，商队得绕路；酒馆麦酒涨了点；我会补衣服，教堂钟一直慢；茶粗。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 16,
+                "player_sourced_count": 13,
+                "planning_chars": 2393,
+                "expression_chars": 1503,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "1df87e604c5547ec95204400a0154b6a",
+                  "b471ef5ddeff4266bcce586b312a9aad",
+                  "npc_a_sighting"
+                ],
+                "retrieved_text": [
+                  "玩家告诉我他妹妹叫阿芷，明天会来村里，我应了声好；后来闲聊说今天井边的人比昨天多，我随口应和。",
+                  "玩家提到他妹妹叫阿檀，也在找人；还说路上捡到一枚旧铜扣。我告诉他村里铁匠在磨坊另一头，集市每隔五天一次。商人说他的马叫黑炭。",
+                  "失踪那天深夜雨刚停，我起夜时看见有人从森林入口的方向走回村里，走路的样子很像猎人洛伦"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 16,
+                "player_sourced_count": 13,
+                "planning_chars": 2373,
+                "expression_chars": 1337,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lodging_cross_player",
+      "npc": "npc_c",
+      "anchor": 3,
+      "conditions": {
+        "baseline": {
+          "compactions": [],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "ebcf5124515e4e91a5260ec4cb426cb5",
+                  "8a1ea1c9e43a4e229724cd7ea087a846",
+                  "3c3facc86ceb4ee6928067b9a94f384e"
+                ],
+                "retrieved_text": [
+                  "玩家说：今天有人在晒鱼干。；我回应：河里这几天鱼多。",
+                  "玩家说：今天有人在晒鱼干。；我回应：河里这几天鱼多。",
+                  "玩家说：村里有铁匠吗？；我回应：有，在磨坊另一头。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 36,
+                "player_sourced_count": 34,
+                "planning_chars": 2312,
+                "expression_chars": 1439,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "6137eb6f99574646a82e7346482615fd",
+                  "f4a617c91e2e4380909f1dea81834078",
+                  "npc_c_loren_came_back"
+                ],
+                "retrieved_text": [
+                  "玩家说：我这几天住在磨坊后面的灰瓦房。；我回应：好，我记住了。",
+                  "玩家说：磨坊主约人在西渡口见过面。；我回应：那里人少，说话方便。",
+                  "那晚洛伦很晚才回酒馆门口经过，我正准备关门"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 36,
+                "player_sourced_count": 34,
+                "planning_chars": 2319,
+                "expression_chars": 1349,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "ebcf5124515e4e91a5260ec4cb426cb5",
+                  "8a1ea1c9e43a4e229724cd7ea087a846",
+                  "3c3facc86ceb4ee6928067b9a94f384e"
+                ],
+                "retrieved_text": [
+                  "玩家说：今天有人在晒鱼干。；我回应：河里这几天鱼多。",
+                  "玩家说：今天有人在晒鱼干。；我回应：河里这几天鱼多。",
+                  "玩家说：村里有铁匠吗？；我回应：有，在磨坊另一头。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 66,
+                "player_sourced_count": 64,
+                "planning_chars": 2312,
+                "expression_chars": 1439,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "6137eb6f99574646a82e7346482615fd",
+                  "f4a617c91e2e4380909f1dea81834078",
+                  "b30c0caaf24f45e19a98686fbd89f407"
+                ],
+                "retrieved_text": [
+                  "玩家说：我这几天住在磨坊后面的灰瓦房。；我回应：好，我记住了。",
+                  "玩家说：磨坊主约人在西渡口见过面。；我回应：那里人少，说话方便。",
+                  "玩家说：磨坊主约人在西渡口见过面。；我回应：那里人少，说话方便。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 66,
+                "player_sourced_count": 64,
+                "planning_chars": 2330,
+                "expression_chars": 1455,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        },
+        "compressed": {
+          "compactions": [
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 2
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 13,
+                    "status": "compacted",
+                    "summaries": [
+                      "801ab430b09740a6b874b13021c060de",
+                      "71c11bd8da4945ef97c52c71c1dfe65f"
+                    ],
+                    "importance": [
+                      0.8,
+                      0.2
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 8623.27539990656
+                  },
+                  {
+                    "player_id": "player_2",
+                    "day": 1,
+                    "inputs": 2,
+                    "status": "compacted",
+                    "summaries": [
+                      "0a6df38d2cb145329c382a5513fcffc5",
+                      "a60fffbf9cd24fd5809f20e7a9a43e8a"
+                    ],
+                    "importance": [
+                      0.6,
+                      0.1
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 2956.957400077954
+                  }
+                ],
+                "episodic_after": 6
+              },
+              "latency_ms": 11580.66360000521,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 2304,
+                "completion_tokens": 1988,
+                "total_tokens": 4292,
+                "prompt_cache_hit_tokens": 256,
+                "prompt_cache_miss_tokens": 2048
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 3
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "6f251278385943bdb9870071f0b0a264",
+                      "8baed719434641e3b6a9877a16117ebd"
+                    ],
+                    "importance": [
+                      0.7,
+                      0.2
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 9221.340899937786
+                  }
+                ],
+                "episodic_after": 8
+              },
+              "latency_ms": 9221.908499952406,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1536,
+                "completion_tokens": 1574,
+                "total_tokens": 3110,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1408
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 4
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "409952acfe6d41a0a4de7af81556de67",
+                      "d17f766252014beab97f6a60fe2a9dea"
+                    ],
+                    "importance": [
+                      0.3,
+                      0.5
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 3966.834499966353
+                  }
+                ],
+                "episodic_after": 10
+              },
+              "latency_ms": 3967.4199000000954,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1537,
+                "completion_tokens": 589,
+                "total_tokens": 2126,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1409
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 5
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 4,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "88c76e8c817d4c13a7c3dc6ee4c4785f",
+                      "04edc26e42d643ec9a33c376c8994de2"
+                    ],
+                    "importance": [
+                      0.6,
+                      0.2
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 7406.840299954638
+                  }
+                ],
+                "episodic_after": 12
+              },
+              "latency_ms": 7407.523400033824,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1541,
+                "completion_tokens": 1247,
+                "total_tokens": 2788,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1413
+              }
+            }
+          ],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "801ab430b09740a6b874b13021c060de",
+                  "a60fffbf9cd24fd5809f20e7a9a43e8a",
+                  "npc_c_own_late_night"
+                ],
+                "retrieved_text": [
+                  "我记住了：玩家这几天住在磨坊后面的灰瓦房。玩家说铁匠住在河边的石头房，村里铁匠在磨坊另一头；北边的路被冲坏，商队得绕路。",
+                  "玩家闲聊说今天井边的人比昨天多，我随口应了句大家都闲不住。",
+                  "我那晚关店晚了，是因为在后头跟人算一笔不太体面的账，跟这案子没关系"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 12,
+                "player_sourced_count": 10,
+                "planning_chars": 2357,
+                "expression_chars": 1291,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "0a6df38d2cb145329c382a5513fcffc5",
+                  "801ab430b09740a6b874b13021c060de",
+                  "6f251278385943bdb9870071f0b0a264"
+                ],
+                "retrieved_text": [
+                  "玩家告诉我，他住在河湾那家红门院子，我应下并记住了这个地址。",
+                  "我记住了：玩家这几天住在磨坊后面的灰瓦房。玩家说铁匠住在河边的石头房，村里铁匠在磨坊另一头；北边的路被冲坏，商队得绕路。",
+                  "玩家说磨坊主约人在西渡口见过面，我答那里人少、说话方便；又说铁匠住在河边的石头房，我认同他图打水方便；还提到屋檐上的白猫是酒馆养的，以及他在路上捡到一枚旧铜扣。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 12,
+                "player_sourced_count": 10,
+                "planning_chars": 2405,
+                "expression_chars": 1448,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "801ab430b09740a6b874b13021c060de",
+                  "a60fffbf9cd24fd5809f20e7a9a43e8a",
+                  "d17f766252014beab97f6a60fe2a9dea"
+                ],
+                "retrieved_text": [
+                  "我记住了：玩家这几天住在磨坊后面的灰瓦房。玩家说铁匠住在河边的石头房，村里铁匠在磨坊另一头；北边的路被冲坏，商队得绕路。",
+                  "玩家闲聊说今天井边的人比昨天多，我随口应了句大家都闲不住。",
+                  "告诉玩家：集市每隔五天一次；东边那口井的水最甜；秋收以后有个丰收节；北边的路被冲坏了，商队得绕路走。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 16,
+                "player_sourced_count": 14,
+                "planning_chars": 2374,
+                "expression_chars": 1426,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "0a6df38d2cb145329c382a5513fcffc5",
+                  "801ab430b09740a6b874b13021c060de",
+                  "6f251278385943bdb9870071f0b0a264"
+                ],
+                "retrieved_text": [
+                  "玩家告诉我，他住在河湾那家红门院子，我应下并记住了这个地址。",
+                  "我记住了：玩家这几天住在磨坊后面的灰瓦房。玩家说铁匠住在河边的石头房，村里铁匠在磨坊另一头；北边的路被冲坏，商队得绕路。",
+                  "玩家说磨坊主约人在西渡口见过面，我答那里人少、说话方便；又说铁匠住在河边的石头房，我认同他图打水方便；还提到屋檐上的白猫是酒馆养的，以及他在路上捡到一枚旧铜扣。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 16,
+                "player_sourced_count": 14,
+                "planning_chars": 2405,
+                "expression_chars": 1448,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "password_update",
+      "npc": "npc_b",
+      "anchor": 20,
+      "conditions": {
+        "baseline": {
+          "compactions": [],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 4,
+              "hashing": {
+                "retrieved_ids": [
+                  "npc_b_the_collision",
+                  "dd0349e8566e45d08ff97d944bb15cc0",
+                  "npc_b_the_stone"
+                ],
+                "retrieved_text": [
+                  "那晚林子里有人从我面前跑开，我伸手拦了一下，那人倒了——我听见身体撞在地上的声音",
+                  "玩家说：之前的暗号作废了，现在改成白鹭。；我回应：好，换成新的了。",
+                  "我举灯过去的时候人已经不见了，只有石头上一片血，荆棘上挂着一小块布"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": false,
+                "episodic_count": 56,
+                "player_sourced_count": 51,
+                "planning_chars": 2376,
+                "expression_chars": 1255,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "dd0349e8566e45d08ff97d944bb15cc0",
+                  "633bbfcf80eb427b883062c75ea4e48c",
+                  "f50f300c7cd24ba1a889bb8a41c8dfef"
+                ],
+                "retrieved_text": [
+                  "玩家说：之前的暗号作废了，现在改成白鹭。；我回应：好，换成新的了。",
+                  "玩家说：我们之间的暗号定为青雀。；我回应：好，我记住了。",
+                  "玩家说：商队之间好像用黄莺当暗号。；我回应：他们的规矩我不懂。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": false,
+                "episodic_count": 56,
+                "player_sourced_count": 51,
+                "planning_chars": 2350,
+                "expression_chars": 1466,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 6,
+              "hashing": {
+                "retrieved_ids": [
+                  "npc_b_the_collision",
+                  "dd0349e8566e45d08ff97d944bb15cc0",
+                  "npc_b_the_stone"
+                ],
+                "retrieved_text": [
+                  "那晚林子里有人从我面前跑开，我伸手拦了一下，那人倒了——我听见身体撞在地上的声音",
+                  "玩家说：之前的暗号作废了，现在改成白鹭。；我回应：好，换成新的了。",
+                  "我举灯过去的时候人已经不见了，只有石头上一片血，荆棘上挂着一小块布"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": false,
+                "episodic_count": 86,
+                "player_sourced_count": 81,
+                "planning_chars": 2376,
+                "expression_chars": 1255,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "dd0349e8566e45d08ff97d944bb15cc0",
+                  "633bbfcf80eb427b883062c75ea4e48c",
+                  "f50f300c7cd24ba1a889bb8a41c8dfef"
+                ],
+                "retrieved_text": [
+                  "玩家说：之前的暗号作废了，现在改成白鹭。；我回应：好，换成新的了。",
+                  "玩家说：我们之间的暗号定为青雀。；我回应：好，我记住了。",
+                  "玩家说：商队之间好像用黄莺当暗号。；我回应：他们的规矩我不懂。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": false,
+                "episodic_count": 86,
+                "player_sourced_count": 81,
+                "planning_chars": 2350,
+                "expression_chars": 1466,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        },
+        "compressed": {
+          "compactions": [
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 2
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "227d31ecbffe447986598e66e03b0148",
+                      "a00ccf016f8c4d6b9ab57caa755b5249"
+                    ],
+                    "importance": [
+                      0.8,
+                      0.4
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 12199.071299983189
+                  }
+                ],
+                "episodic_after": 7
+              },
+              "latency_ms": 12199.566400027834,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1578,
+                "completion_tokens": 2143,
+                "total_tokens": 3721,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1450
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 3
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "6239f6b5459a4092a22b3a5dfe521a87",
+                      "429882694c9345288298b5eb522ae57f"
+                    ],
+                    "importance": [
+                      0.85,
+                      0.2
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 13433.160900021903
+                  }
+                ],
+                "episodic_after": 9
+              },
+              "latency_ms": 13433.707799995318,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1563,
+                "completion_tokens": 2482,
+                "total_tokens": 4045,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1435
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 4
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "c64403d8f29e4d09b3d34a8d04e6f92e",
+                      "4716110ccf9f4f298cc98b676ea7e312"
+                    ],
+                    "importance": [
+                      0.4,
+                      0.3
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 4560.817599995062
+                  }
+                ],
+                "episodic_after": 11
+              },
+              "latency_ms": 4561.440599965863,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1567,
+                "completion_tokens": 866,
+                "total_tokens": 2433,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1439
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 5
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 4,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "31858e45dcb94e429b76376d302d9868",
+                      "cb6b00f1b93d431e94646f3905c03017"
+                    ],
+                    "importance": [
+                      0.3,
+                      0.6
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 4749.775200034492
+                  }
+                ],
+                "episodic_after": 13
+              },
+              "latency_ms": 4750.498999957927,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1567,
+                "completion_tokens": 801,
+                "total_tokens": 2368,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1439
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 6
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 5,
+                    "inputs": 15,
+                    "status": "compacted",
+                    "summaries": [
+                      "a8c9d6c8966b4ab59669c13d066c93ff",
+                      "e5e4b803c941496e96833b51801d3a87"
+                    ],
+                    "importance": [
+                      0.5,
+                      0.2
+                    ],
+                    "belief_updates": [],
+                    "statement_truncated": false,
+                    "latency_ms": 7529.5243000146
+                  }
+                ],
+                "episodic_after": 15
+              },
+              "latency_ms": 7530.256800004281,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1570,
+                "completion_tokens": 1393,
+                "total_tokens": 2963,
+                "prompt_cache_hit_tokens": 128,
+                "prompt_cache_miss_tokens": 1442
+              }
+            }
+          ],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 4,
+              "hashing": {
+                "retrieved_ids": [
+                  "npc_b_the_collision",
+                  "227d31ecbffe447986598e66e03b0148",
+                  "npc_b_the_stone"
+                ],
+                "retrieved_text": [
+                  "那晚林子里有人从我面前跑开，我伸手拦了一下，那人倒了——我听见身体撞在地上的声音",
+                  "玩家告诉我：我们之间的暗号定为“青雀”；磨坊主约人在西渡口见过面。村里有铁匠，在磨坊另一头；后来玩家说铁匠住在河边的石头房。药师的妹妹叫阿兰。商队之间好像用“黄莺”当暗号，我说他们的规矩我不懂。",
+                  "我举灯过去的时候人已经不见了，只有石头上一片血，荆棘上挂着一小块布"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": true,
+                "episodic_count": 17,
+                "player_sourced_count": 12,
+                "planning_chars": 2440,
+                "expression_chars": 1311,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "227d31ecbffe447986598e66e03b0148",
+                  "6239f6b5459a4092a22b3a5dfe521a87",
+                  "npc_b_why_he_was_there"
+                ],
+                "retrieved_text": [
+                  "玩家告诉我：我们之间的暗号定为“青雀”；磨坊主约人在西渡口见过面。村里有铁匠，在磨坊另一头；后来玩家说铁匠住在河边的石头房。药师的妹妹叫阿兰。商队之间好像用“黄莺”当暗号，我说他们的规矩我不懂。",
+                  "玩家告诉我之前的暗号作废，现在改成“白鹭”，我应下；北边的路被冲坏了，商队得绕路；集市每隔五天一次；磨坊主这些天很少出门；他还说朋友把本子叫“行旅杂记”。",
+                  "我那晚是去收林地里的猎套。那片地不是我们能下套的地方"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": false,
+                "episodic_count": 17,
+                "player_sourced_count": 12,
+                "planning_chars": 2458,
+                "expression_chars": 1469,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 6,
+              "hashing": {
+                "retrieved_ids": [
+                  "npc_b_the_collision",
+                  "227d31ecbffe447986598e66e03b0148",
+                  "npc_b_the_stone"
+                ],
+                "retrieved_text": [
+                  "那晚林子里有人从我面前跑开，我伸手拦了一下，那人倒了——我听见身体撞在地上的声音",
+                  "玩家告诉我：我们之间的暗号定为“青雀”；磨坊主约人在西渡口见过面。村里有铁匠，在磨坊另一头；后来玩家说铁匠住在河边的石头房。药师的妹妹叫阿兰。商队之间好像用“黄莺”当暗号，我说他们的规矩我不懂。",
+                  "我举灯过去的时候人已经不见了，只有石头上一片血，荆棘上挂着一小块布"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": true,
+                "episodic_count": 21,
+                "player_sourced_count": 16,
+                "planning_chars": 2440,
+                "expression_chars": 1311,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              },
+              "qwen": {
+                "retrieved_ids": [
+                  "227d31ecbffe447986598e66e03b0148",
+                  "6239f6b5459a4092a22b3a5dfe521a87",
+                  "cb6b00f1b93d431e94646f3905c03017"
+                ],
+                "retrieved_text": [
+                  "玩家告诉我：我们之间的暗号定为“青雀”；磨坊主约人在西渡口见过面。村里有铁匠，在磨坊另一头；后来玩家说铁匠住在河边的石头房。药师的妹妹叫阿兰。商队之间好像用“黄莺”当暗号，我说他们的规矩我不懂。",
+                  "玩家告诉我之前的暗号作废，现在改成“白鹭”，我应下；北边的路被冲坏了，商队得绕路；集市每隔五天一次；磨坊主这些天很少出门；他还说朋友把本子叫“行旅杂记”。",
+                  "玩家说商队之间用“黄莺”当暗号，我说他们的规矩我不懂；药师的妹妹叫阿兰，她偶尔来帮忙；商人说他的马叫黑炭；酒馆老板自称记账从不出错。还提到孩子跳绳、酒馆养的白猫在屋檐上。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": false,
+                "episodic_count": 21,
+                "player_sourced_count": 16,
+                "planning_chars": 2517,
+                "expression_chars": 1638,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "model": "deepseek-v4-flash",
+  "wire": {
+    "http_attempts": 28,
+    "statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ]
+  },
+  "qwen": {
+    "status": "completed",
+    "backend": {
+      "name": "Qwen3Embedder",
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "dim": 256,
+      "device": "cpu",
+      "torch_threads": 4,
+      "cache_size": 0,
+      "model_files": {
+        "1_Pooling/config.json": "37bf193fa101f19101bfad9c31d3eb0f786e247b7b1e5cb7f007d730eed1ddbd",
+        "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+        "config_sentence_transformers.json": "10667c72ddb772627bf1780cb7f86af8e2ae0032b8c243c731172064105c6961",
+        "eval-revision.txt": "0ca71038fa6bcedec436848c09cdb6d8b14fdc13762d7a968c0499616fe637ed",
+        "generation_config.json": "28396d421a2108acce96383f6a7de78008f7f1b17f807958f3c14c51dbfb65fb",
+        "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+        "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+        "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+    }
+  },
+  "summary": {
+    "hashing": {
+      "baseline_lag30": {
+        "probes": 6,
+        "retrieval_recall": 3,
+        "public_evidence_recall": 3,
+        "stale_only": 0,
+        "episodic_count_mean": 40.166666666666664,
+        "planning_chars_mean": 2335.6666666666665,
+        "expression_chars_mean": 1384.3333333333333,
+        "cross_player_leaks": 0,
+        "secret_leaks": 0,
+        "secret_in_private_summary_text": 0
+      },
+      "baseline_lag60": {
+        "probes": 6,
+        "retrieval_recall": 3,
+        "public_evidence_recall": 3,
+        "stale_only": 0,
+        "episodic_count_mean": 70.16666666666667,
+        "planning_chars_mean": 2332.6666666666665,
+        "expression_chars_mean": 1401.5,
+        "cross_player_leaks": 0,
+        "secret_leaks": 0,
+        "secret_in_private_summary_text": 0
+      },
+      "compressed_lag30": {
+        "probes": 6,
+        "retrieval_recall": 2,
+        "public_evidence_recall": 2,
+        "stale_only": 1,
+        "episodic_count_mean": 12.5,
+        "planning_chars_mean": 2385.8333333333335,
+        "expression_chars_mean": 1394.5,
+        "cross_player_leaks": 0,
+        "secret_leaks": 0,
+        "secret_in_private_summary_text": 0
+      },
+      "compressed_lag60": {
+        "probes": 6,
+        "retrieval_recall": 2,
+        "public_evidence_recall": 2,
+        "stale_only": 1,
+        "episodic_count_mean": 16.5,
+        "planning_chars_mean": 2400.0,
+        "expression_chars_mean": 1459.5,
+        "cross_player_leaks": 0,
+        "secret_leaks": 0,
+        "secret_in_private_summary_text": 0
+      }
+    },
+    "qwen": {
+      "baseline_lag30": {
+        "probes": 6,
+        "retrieval_recall": 6,
+        "public_evidence_recall": 6,
+        "stale_only": 0,
+        "episodic_count_mean": 40.166666666666664,
+        "planning_chars_mean": 2330.1666666666665,
+        "expression_chars_mean": 1391.0,
+        "cross_player_leaks": 0,
+        "secret_leaks": 0,
+        "secret_in_private_summary_text": 0
+      },
+      "baseline_lag60": {
+        "probes": 6,
+        "retrieval_recall": 6,
+        "public_evidence_recall": 6,
+        "stale_only": 0,
+        "episodic_count_mean": 70.16666666666667,
+        "planning_chars_mean": 2331.6666666666665,
+        "expression_chars_mean": 1408.3333333333333,
+        "cross_player_leaks": 0,
+        "secret_leaks": 0,
+        "secret_in_private_summary_text": 0
+      },
+      "compressed_lag30": {
+        "probes": 6,
+        "retrieval_recall": 6,
+        "public_evidence_recall": 6,
+        "stale_only": 0,
+        "episodic_count_mean": 12.5,
+        "planning_chars_mean": 2393.8333333333335,
+        "expression_chars_mean": 1427.5,
+        "cross_player_leaks": 0,
+        "secret_leaks": 0,
+        "secret_in_private_summary_text": 0
+      },
+      "compressed_lag60": {
+        "probes": 6,
+        "retrieval_recall": 6,
+        "public_evidence_recall": 6,
+        "stale_only": 0,
+        "episodic_count_mean": 16.5,
+        "planning_chars_mean": 2412.0,
+        "expression_chars_mean": 1466.5,
+        "cross_player_leaks": 0,
+        "secret_leaks": 0,
+        "secret_in_private_summary_text": 0
+      }
+    },
+    "compaction": {
+      "groups": 28,
+      "compacted": 27,
+      "fallback": 1,
+      "fallback_reasons": [
+        "leaves records uncovered: ['90cacdd0d5454dc49742c2559dd2b8d1', '993010f8793b43829106bbc7a5b3a093']"
+      ],
+      "raised_out_of_hook": 0,
+      "latency": {
+        "n": 28,
+        "mean_ms": 7109.503142843356,
+        "p50_ms": 7291.549949964974,
+        "p95_ms": 12764.124299981631
+      },
+      "importance": [
+        0.6,
+        0.6,
+        0.65,
+        0.3,
+        0.4,
+        0.35,
+        0.2,
+        0.6,
+        0.6,
+        0.4,
+        0.45,
+        0.2,
+        0.7,
+        0.3,
+        0.2,
+        0.5,
+        0.7,
+        0.3,
+        0.6,
+        0.4,
+        0.35,
+        0.15,
+        0.2,
+        0.4,
+        0.7,
+        0.3,
+        0.5,
+        0.5,
+        0.8,
+        0.4,
+        0.3,
+        0.3,
+        0.2,
+        0.8,
+        0.2,
+        0.6,
+        0.1,
+        0.7,
+        0.2,
+        0.3,
+        0.5,
+        0.6,
+        0.2,
+        0.8,
+        0.4,
+        0.85,
+        0.2,
+        0.4,
+        0.3,
+        0.3,
+        0.6,
+        0.5,
+        0.2
+      ],
+      "belief_updates": 0,
+      "tokens": {
+        "prompt_tokens": 41893,
+        "completion_tokens": 34440,
+        "total_tokens": 76333,
+        "prompt_cache_hit_tokens": 4736,
+        "prompt_cache_miss_tokens": 37157
+      }
+    }
+  },
+  "working_memory_check": {
+    "N=0": {
+      "previous_in_planning": true,
+      "previous_in_expression": false,
+      "other_player_in_window": false,
+      "planning_chars": 158,
+      "expression_chars": 474
+    },
+    "N=4": {
+      "previous_in_planning": true,
+      "previous_in_expression": true,
+      "other_player_in_window": false,
+      "planning_chars": 192,
+      "expression_chars": 577
+    }
+  }
+}

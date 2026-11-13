@@ -389,6 +389,7 @@ class Session:
                     public_expression=(
                         self._settings.public_expression and self._settings.has_real_backend
                     ),
+                    working_memory_turns=self._settings.working_memory_turns,
                 ),
                 tool_names=list(tools.names),
             )
@@ -1343,6 +1344,7 @@ class Session:
             ).model_dump(),
         )
         if result.approved:
+            self._compact_memories(day=result.day)
             self._day_start = self._day_baseline()
             tick = self.engine.refresh_authored(self.player_id)
             if tick:
@@ -1352,6 +1354,22 @@ class Session:
         # A day boundary is as much a resumable point as a turn boundary, and the world is
         # consistent here for the same reason: nothing else is mid-write on this thread.
         self.save()
+
+    def _compact_memories(self, *, day: int) -> None:
+        """Day-end memory compaction, behind ``Settings.memory_compaction``.
+
+        Runs on the executor between days, so its model calls are off any turn's path.
+        Only with a real backend: the mock's scripted responses are dialogue, and
+        compaction against them would only ever fall back. ``compact_memory`` keeps the
+        originals on any failure, so nothing here can lose a memory.
+        """
+        if not (self._settings.memory_compaction and self._settings.has_real_backend):
+            return
+        for npc_id, runtime in self._npcs.items():
+            step = runtime.harness.compact_memory(day=day)
+            fallbacks = [g for g in step.output_summary["groups"] if g.get("status") == "fallback"]
+            if fallbacks:
+                logger.warning("memory compaction kept originals for %s: %s", npc_id, fallbacks)
 
     def _job_tick(self, turn: _Turn) -> None:
         """The narrative decision. Its ~8.6s land here, off the player's wait."""

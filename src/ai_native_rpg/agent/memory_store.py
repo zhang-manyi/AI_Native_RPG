@@ -200,6 +200,33 @@ class MemoryStore:
                     return True
         return False
 
+    def replace_episodic(self, old_ids: list[str], new: list[EpisodicMemory]) -> None:
+        """Swap a set of episodic memories for their replacements in one step.
+
+        Day-end compaction folds a day's reflections into summaries. Removing the
+        originals and adding the summaries as two separate calls would leave a window
+        where a failure drops both or keeps both; here every check runs before the
+        list is touched, so the store is either fully replaced or unchanged.
+
+        Replacements take the position of the first original, keeping the insertion
+        order retrieval uses as its tiebreaker roughly chronological.
+        """
+        wanted = set(old_ids)
+        present = [i for i, m in enumerate(self._episodic) if m.memory_id in wanted]
+        if len(present) != len(wanted):
+            raise KeyError(f"cannot replace missing episodic memories for {self.npc_id!r}")
+        encoded = []
+        for memory in new:
+            self._require_own(memory.npc_id)
+            if memory.embedding is None:
+                memory = memory.model_copy(
+                    update={"embedding": self._embedder.encode(memory.event_description)}
+                )
+            encoded.append(memory)
+        at = present[0]
+        kept = [m for m in self._episodic if m.memory_id not in wanted]
+        self._episodic = kept[:at] + encoded + kept[at:]
+
     def decay(self, rate: float) -> None:
         """Reduce every episodic memory's ``importance`` by ``rate``, floored at 0.
 
@@ -253,6 +280,13 @@ class MemoryStore:
         """Resolve executed-tool IDs locally; caller text never grants disclosure."""
         wanted = set(memory_ids)
         return [m.model_copy(deep=True) for m in self._episodic if m.memory_id in wanted]
+
+    def episodic_items(self) -> list[EpisodicMemory]:
+        """Copies of every episodic memory, for code that must see the whole store."""
+        return [m.model_copy(deep=True) for m in self._episodic]
+
+    def semantic_items(self) -> list[SemanticMemory]:
+        return [m.model_copy(deep=True) for m in self._semantic]
 
     @property
     def episodic_count(self) -> int:

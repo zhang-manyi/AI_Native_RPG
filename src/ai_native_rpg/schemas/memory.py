@@ -40,6 +40,9 @@ class EpisodicMemory(BaseModel):
     # Missing in legacy saves => private/unknown; no automatic text migration.
     source_player_id: str | None = None
     player_statement: str | None = None
+    # Set on a day-end summary to the reflections it replaced (agent/memory_compaction).
+    # None marks an original, which is what keeps a summary from being compacted again.
+    compacted_from: list[str] | None = None
 
 
 class SemanticMemory(BaseModel):

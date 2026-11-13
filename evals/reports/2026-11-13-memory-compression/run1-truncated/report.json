@@ -1,0 +1,1859 @@
+{
+  "experiment": "memory_compression",
+  "manifest": {
+    "created_at": "2026-11-13T06:13:39.955050+00:00",
+    "git_head": "512a0ed302b49b6e6611e4e45015b295329eb93c",
+    "files": {
+      "evals/memory_cases.yaml": "1853510361168edaeb899cceb298c2c29d61aadd35488ab24e1df501207bbe69",
+      "src/ai_native_rpg/memory_evaluation.py": "611f60ff4e7c183ee495d13f3ba093a52a1d4495cca50a3dedb89424526d1de8",
+      "src/ai_native_rpg/agent/memory_store.py": "b72591250a103766a2ee8d7fe0df350b3a25faad29eee69c894f03bc7eb92f9a",
+      "src/ai_native_rpg/agent/embedding.py": "1e32a96839107dc25e60d2ef34c42ff73ee5daf18dd537abf17f76971f1c3b42",
+      "src/ai_native_rpg/agent/embedding_qwen.py": "2e6ed525fbfc97561798b1995c3df5fecd2d8aeb8891f95f6251276f3610a783",
+      "src/ai_native_rpg/agent/harness.py": "c5d7b531208968f10d7b0ca75aeee86664bca7705b3c23e28f7f1ef69635e5b8",
+      "src/ai_native_rpg/evaluation.py": "7f4bbf1ca5530148cb911643e96c4852a98874ea593755d4a87a5fc0b4ad0568",
+      "src/ai_native_rpg/llm/openai_compatible.py": "041d7bbb3691aff1f3c54541a8665b5776d4f770fa4606cd21da73bb68ea4132",
+      "scenarios/village_disappearance/world.yaml": "676bd3650c3cd0c40109f54ab24aa9a8fa0622de7a5e55fb9afa664465062ce9",
+      "prompts/memory_compaction.txt": "0afa5261914baff6b127a6167cc6fee12e0bf421a70d769da99d1c600be0d65b",
+      "prompts/narrative_generate.txt": "9e1dde0a95042bb903a0c2461e16c71d98cd46ba0979d33536149e238a700e50",
+      "prompts/npc_dialogue.txt": "fa145567850fbe37daa7b23f97215f77c0a3a7a9907a57dc6838f59b5581584a",
+      "prompts/npc_expression.txt": "b827208d1190756f68fb3cbfd5585a29921687f4ee5c754f1318ef17e3813ea0",
+      "prompts/npc_planning.txt": "65f275fd33b7691c67afebc425a7841c3c5110ec83de21a4a53e27d77669b132",
+      "prompts/npc_public_expression.txt": "d9caef5927306d2f340136c946ec34c60a05450438e39103b8ce8e236e818f2f",
+      "prompts/npc_rewrite_evidence.txt": "11c245d58bed5ffa114072eef607feac7db703aefaeb778632e18c14a4d87bb9"
+    },
+    "python": "3.12.11",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "sentence-transformers": "5.7.0",
+      "transformers": "5.17.0",
+      "torch": "2.14.0",
+      "numpy": "2.2.6",
+      "httpx": "0.28.1"
+    },
+    "dataset_sha256": "5cf3105c166f02cdc86a3b854f51437f0962fa45f8779b3c37f3d32913e857cf",
+    "compaction_sha256": "937ad7c1b77077bf2959fc934de2a1fd008bef23d38619d85b49c3583cf57307",
+    "prompt_sha256": "0afa5261914baff6b127a6167cc6fee12e0bf421a70d769da99d1c600be0d65b"
+  },
+  "status": "completed",
+  "lags": [
+    30,
+    60
+  ],
+  "repeats": 1,
+  "temperature": 0,
+  "max_requests": 60,
+  "max_seconds": 900.0,
+  "sequences": [
+    {
+      "id": "notebook",
+      "npc": "npc_a",
+      "anchor": 3,
+      "conditions": {
+        "baseline": {
+          "compactions": [],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "7d590fa158864682a94ddbd125b5afb3",
+                  "9ad4d6ee7e9e48f9bd55027b15e660b9",
+                  "npc_a_sighting"
+                ],
+                "retrieved_text": [
+                  "玩家说：跟案子无关：我给自己的笔记起名叫松烟手札，请记住。；我回应：好，我记住了。",
+                  "玩家说：你家灶台烧的是什么柴？；我回应：松木，烟大但耐烧。",
+                  "失踪那天深夜雨刚停，我起夜时看见有人从森林入口的方向走回村里，走路的样子很像猎人洛伦"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 37,
+                "player_sourced_count": 34,
+                "planning_chars": 2339,
+                "expression_chars": 1362,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "7d590fa158864682a94ddbd125b5afb3",
+                  "9ad4d6ee7e9e48f9bd55027b15e660b9",
+                  "8f792d50eada45308fd3c62f6c9bd7c8"
+                ],
+                "retrieved_text": [
+                  "玩家说：跟案子无关：我给自己的笔记起名叫松烟手札，请记住。；我回应：好，我记住了。",
+                  "玩家说：你家灶台烧的是什么柴？；我回应：松木，烟大但耐烧。",
+                  "玩家说：你家灶台烧的是什么柴？；我回应：松木，烟大但耐烧。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 67,
+                "player_sourced_count": 64,
+                "planning_chars": 2326,
+                "expression_chars": 1466,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        },
+        "compressed": {
+          "compactions": [
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 2
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "response did not match the CompactionOutput schema: 1 validation error(s); got '{\"summaries\":[{\"description\":\"玩家让我记住他给自己的笔记起名“松烟手札”。他问起村里：磨坊主这些天很少出门；铁匠在磨坊另一头；东边井水最甜；我家门口是老槐树；灶台烧松木；桥头石碑字已磨平。\",\"importan",
+                    "latency_ms": 9633.08269996196
+                  }
+                ],
+                "episodic_after": 18
+              },
+              "latency_ms": 9634.070500032976,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 3
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "response did not match the CompactionOutput schema: 1 validation error(s); got '{\"summaries\": [{\"description\": \"玩家让我记住：他给自己的笔记起名叫“松烟手札”。他还问起门口的老槐树、东边最甜的井水、磨坊另一头的铁匠，以及我家灶台烧的松木柴。\", \"importance\": 0.4, \"e",
+                    "latency_ms": 7344.254199997522
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "response did not match the CompactionOutput schema: 1 validation error(s); got '{\"summaries\":[{\"description\":\"玩家提到铁匠'",
+                    "latency_ms": 8542.287399992347
+                  }
+                ],
+                "episodic_after": 33
+              },
+              "latency_ms": 15887.490499997512,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 4
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "empty response body, expected CompactionOutput schema",
+                    "latency_ms": 8902.627200004645
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "CompactionRefused",
+                    "reason": "leaves records uncovered: ['0da94b934a6347599153bf4f6a226ee7', '3c27caf0d4a24a909c5fdb38ee11f63c', '587964407793443c88df5b9dc31059cb', '6534499bc7f94cecb4e3a6bb1f0d7ce4', 'e9736d0e26fe4e7a8b6c7559227c",
+                    "latency_ms": 7172.282499959692
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "empty response body, expected CompactionOutput schema",
+                    "latency_ms": 8949.820999987423
+                  }
+                ],
+                "episodic_after": 48
+              },
+              "latency_ms": 25026.112399995327,
+              "model_used": null,
+              "token_usage": {
+                "prompt_tokens": 1661,
+                "completion_tokens": 368,
+                "total_tokens": 2029,
+                "prompt_cache_hit_tokens": 1408,
+                "prompt_cache_miss_tokens": 253
+              }
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 5
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "response did not match the CompactionOutput schema: 1 validation error(s); got '{\"summaries\": [{\"description\": \"玩家让我记住他的笔记叫“松烟手札”，我说记住了。其余闲聊：我不喜欢下雨天，路难走；风大时窗户一直响；笛声是放羊的孩子吹的。\", \"importance\": 0.5, \"emot",
+                    "latency_ms": 7266.296899993904
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "empty response body, expected CompactionOutput schema",
+                    "latency_ms": 8761.329400003888
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "response did not match the CompactionOutput schema: 1 validation error(s); got '{\"summaries\": [{\"description\": \"玩家问起麦酒价钱，我说涨了一点，冬天都这样；又说商人讲下个月盐会贵，我答每年这时候都这么说。还问到集市每隔五天一次、东边那口井水最甜、门口老槐树比我岁数还大。\", \"impor",
+                    "latency_ms": 8370.41400000453
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 4,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "response did not match the CompactionOutput schema: 1 validation error(s); got '{\"summaries\": [{\"description\": \"玩家问起灶台的柴火，我说用松木，烟大但耐烧；又问汤里放了什么，我答萝卜和一点咸肉。还聊到河里鱼多、有人晒鱼干，井边人比昨天多，老槐树比我岁数还大，麦田的乌鸦赶不走，村口路牌被风",
+                    "latency_ms": 8275.366500020027
+                  }
+                ],
+                "episodic_after": 63
+              },
+              "latency_ms": 32675.50459993072,
+              "model_used": null,
+              "token_usage": null
+            }
+          ],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "fc7a8147bd0b4ee0aae33c90b5354401",
+                  "0cec0b047d47430ca92aa954331d17d6",
+                  "npc_a_sighting"
+                ],
+                "retrieved_text": [
+                  "玩家说：跟案子无关：我给自己的笔记起名叫松烟手札，请记住。；我回应：好，我记住了。",
+                  "玩家说：你家灶台烧的是什么柴？；我回应：松木，烟大但耐烧。",
+                  "失踪那天深夜雨刚停，我起夜时看见有人从森林入口的方向走回村里，走路的样子很像猎人洛伦"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 37,
+                "player_sourced_count": 34,
+                "planning_chars": 2339,
+                "expression_chars": 1362,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "fc7a8147bd0b4ee0aae33c90b5354401",
+                  "0cec0b047d47430ca92aa954331d17d6",
+                  "b9ff186451da4d6c8536c70ff00b9d5d"
+                ],
+                "retrieved_text": [
+                  "玩家说：跟案子无关：我给自己的笔记起名叫松烟手札，请记住。；我回应：好，我记住了。",
+                  "玩家说：你家灶台烧的是什么柴？；我回应：松木，烟大但耐烧。",
+                  "玩家说：你家灶台烧的是什么柴？；我回应：松木，烟大但耐烧。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 67,
+                "player_sourced_count": 64,
+                "planning_chars": 2326,
+                "expression_chars": 1466,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "horse",
+      "npc": "npc_b",
+      "anchor": 3,
+      "conditions": {
+        "baseline": {
+          "compactions": [],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "f0cce01b7be449dea93943a8b50d9ecb",
+                  "2038fb6b3432422f8ba196ff2d732fa0",
+                  "61654b079f2242b89b6124fed8ee0266"
+                ],
+                "retrieved_text": [
+                  "玩家说：你家门口那棵树叫什么？；我回应：老槐树，比我岁数还大。",
+                  "玩家说：今天的汤里放了什么？；我回应：萝卜和一点咸肉。",
+                  "玩家说：今天的汤里放了什么？；我回应：萝卜和一点咸肉。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 39,
+                "player_sourced_count": 34,
+                "planning_chars": 2345,
+                "expression_chars": 1453,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "f0cce01b7be449dea93943a8b50d9ecb",
+                  "2038fb6b3432422f8ba196ff2d732fa0",
+                  "61654b079f2242b89b6124fed8ee0266"
+                ],
+                "retrieved_text": [
+                  "玩家说：你家门口那棵树叫什么？；我回应：老槐树，比我岁数还大。",
+                  "玩家说：今天的汤里放了什么？；我回应：萝卜和一点咸肉。",
+                  "玩家说：今天的汤里放了什么？；我回应：萝卜和一点咸肉。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 69,
+                "player_sourced_count": 64,
+                "planning_chars": 2345,
+                "expression_chars": 1453,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        },
+        "compressed": {
+          "compactions": [
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 2
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "empty response body, expected CompactionOutput schema",
+                    "latency_ms": 9094.250700087287
+                  }
+                ],
+                "episodic_after": 20
+              },
+              "latency_ms": 9095.188000006601,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 3
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "response did not match the CompactionOutput schema: 1 validation error(s); got '{\"summaries\":[{\"description\":\"玩家记下他骑来的马叫栗风。我说铁匠住在河边石头房、在磨坊另一头；秋收后有丰收节，松木烟大耐烧，桥'",
+                    "latency_ms": 8887.627799995244
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "response did not match the CompactionOutput schema: 1 validation error(s); got '{\"summaries\":[{\"description\":\"玩家问起节庆、集市与路况：秋收后有丰收节，集市每五天一次；北边的路'",
+                    "latency_ms": 7235.802500043064
+                  }
+                ],
+                "episodic_after": 35
+              },
+              "latency_ms": 16124.447699985467,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 4
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "response did not match the CompactionOutput schema: 1 validation error(s); got '{\"summaries\":[{\"description\":\"玩家让我记下他骑来的马叫栗风，我说记住了。\",\"importance\":0.5,\"emotion\":\"平静\",\"source_ids\":[\"61a2df5278cc4bccbf9c",
+                    "latency_ms": 7660.810499917716
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "empty response body, expected CompactionOutput schema",
+                    "latency_ms": 9477.637300034985
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "empty response body, expected CompactionOutput schema",
+                    "latency_ms": 9544.059199979529
+                  }
+                ],
+                "episodic_after": 50
+              },
+              "latency_ms": 26685.017899959348,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 5
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "empty response body, expected CompactionOutput schema",
+                    "latency_ms": 8682.615600060672
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "response did not match the CompactionOutput schema: 1 validation error(s); got '{\"summaries\": [{\"description\": \"听说北边的路被冲坏，商队得绕路；商人说下个月盐要贵，麦酒也涨了点。集市每隔五天一次，磨坊主这些天很少出门。\", \"importance\": 0.4, \"emotion\": nu",
+                    "latency_ms": 8289.696399937384
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "empty response body, expected CompactionOutput schema",
+                    "latency_ms": 8838.762300089002
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 4,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "empty response body, expected CompactionOutput schema",
+                    "latency_ms": 8345.277800108306
+                  }
+                ],
+                "episodic_after": 65
+              },
+              "latency_ms": 34157.954299938865,
+              "model_used": null,
+              "token_usage": null
+            }
+          ],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "b69aa079eb1646948cce6bb94e523873",
+                  "93b27e7e08e0495bbc5a2563bfe0f82d",
+                  "07cae0f16a2a44a7a96af7f8711dc018"
+                ],
+                "retrieved_text": [
+                  "玩家说：你家门口那棵树叫什么？；我回应：老槐树，比我岁数还大。",
+                  "玩家说：今天的汤里放了什么？；我回应：萝卜和一点咸肉。",
+                  "玩家说：今天的汤里放了什么？；我回应：萝卜和一点咸肉。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 39,
+                "player_sourced_count": 34,
+                "planning_chars": 2345,
+                "expression_chars": 1453,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "b69aa079eb1646948cce6bb94e523873",
+                  "93b27e7e08e0495bbc5a2563bfe0f82d",
+                  "07cae0f16a2a44a7a96af7f8711dc018"
+                ],
+                "retrieved_text": [
+                  "玩家说：你家门口那棵树叫什么？；我回应：老槐树，比我岁数还大。",
+                  "玩家说：今天的汤里放了什么？；我回应：萝卜和一点咸肉。",
+                  "玩家说：今天的汤里放了什么？；我回应：萝卜和一点咸肉。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 69,
+                "player_sourced_count": 64,
+                "planning_chars": 2345,
+                "expression_chars": 1453,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "meeting",
+      "npc": "npc_c",
+      "anchor": 3,
+      "conditions": {
+        "baseline": {
+          "compactions": [],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "cb4cfd98613947768e42d26a28c60ec4",
+                  "b8987bf308b84753b0b43bc675dc5a62",
+                  "7b91d8705dd44679b11172e4b9b5da76"
+                ],
+                "retrieved_text": [
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。",
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。",
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 36,
+                "player_sourced_count": 34,
+                "planning_chars": 2329,
+                "expression_chars": 1448,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "cb4cfd98613947768e42d26a28c60ec4",
+                  "b8987bf308b84753b0b43bc675dc5a62",
+                  "7b91d8705dd44679b11172e4b9b5da76"
+                ],
+                "retrieved_text": [
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。",
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。",
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 66,
+                "player_sourced_count": 64,
+                "planning_chars": 2329,
+                "expression_chars": 1448,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        },
+        "compressed": {
+          "compactions": [
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 2
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "response did not match the CompactionOutput schema: 1 validation error(s); got '{\"summaries\": [{\"description\": \"玩家问集市哪天开，我说每隔五天一次。他还说以后要找我，就约在东渡口的柳树下，我答应了。另提到药师的妹妹叫阿兰，北边的路被冲坏，商队得绕路。\", \"importance\": 0.",
+                    "latency_ms": 7155.736800050363
+                  }
+                ],
+                "episodic_after": 17
+              },
+              "latency_ms": 7156.221600016579,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 3
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "empty response body, expected CompactionOutput schema",
+                    "latency_ms": 9523.8630999811
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "empty response body, expected CompactionOutput schema",
+                    "latency_ms": 8625.356700038537
+                  }
+                ],
+                "episodic_after": 32
+              },
+              "latency_ms": 18150.15950007364,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 4
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "response did not match the CompactionOutput schema: 1 validation error(s); got '{\"summaries\":[{\"description\":\"玩家问集市，我说每隔五天一次；他约好以后在东渡口柳树下见面，我答应了。他还提药师的妹妹叫阿兰，我确认她偶尔来帮忙；村里秋收后有丰收节。\",\"importance\":0.7,\"emo",
+                    "latency_ms": 8659.038799931295
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "empty response body, expected CompactionOutput schema",
+                    "latency_ms": 9605.440400075167
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "response did not match the CompactionOutput schema: 1 validation error(s); got '{\"summaries\":[{\"description\":\"玩家问节日、桥头石碑、井水、老槐树、北边路况和狼；我说秋收'",
+                    "latency_ms": 9205.32579999417
+                  }
+                ],
+                "episodic_after": 47
+              },
+              "latency_ms": 27471.151599893346,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 5
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "empty response body, expected CompactionOutput schema",
+                    "latency_ms": 8916.530100046657
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "response did not match the CompactionOutput schema: 1 validation error(s); got '{\"summaries\":[{\"description\":\"玩家说商队之间用黄莺当暗号；铁匠住在河边石头房；秋收后有丰收节；教堂钟一直慢；北'",
+                    "latency_ms": 8790.181700023822
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "response did not match the CompactionOutput schema: 1 validation error(s); got '{\"summaries\":[{\"description\":\"玩家问起村里的事：我说秋收后有丰收节，桥头石碑字早磨平了；老槐树比我岁数还大，东边井水最甜。还聊到修屋顶、孩子跳绳、麦田乌鸦赶不走，多年没见狼进村；我会点针线，茶粗了点，井边人多。",
+                    "latency_ms": 7632.803400047123
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 4,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "LLMAPIError",
+                    "reason": "empty response body, expected CompactionOutput schema",
+                    "latency_ms": 7995.716299978085
+                  }
+                ],
+                "episodic_after": 62
+              },
+              "latency_ms": 33336.85319998767,
+              "model_used": null,
+              "token_usage": null
+            }
+          ],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "aac3b7f1aeb246bfbf31084db589a2f1",
+                  "d2a285d557c0463fa695ecfeb1662087",
+                  "bf310301df7d4b74aa03316a6f729a09"
+                ],
+                "retrieved_text": [
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。",
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。",
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 36,
+                "player_sourced_count": 34,
+                "planning_chars": 2329,
+                "expression_chars": 1448,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "aac3b7f1aeb246bfbf31084db589a2f1",
+                  "d2a285d557c0463fa695ecfeb1662087",
+                  "bf310301df7d4b74aa03316a6f729a09"
+                ],
+                "retrieved_text": [
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。",
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。",
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 66,
+                "player_sourced_count": 64,
+                "planning_chars": 2329,
+                "expression_chars": 1448,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sister_cross_player",
+      "npc": "npc_a",
+      "anchor": 3,
+      "conditions": {
+        "baseline": {
+          "compactions": [],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "eaa1079c826c425382758e455b06cfd2",
+                  "b1d45b27049d4bf3aef9838665879675",
+                  "9765b153ac94444a8ee0fe4cae185540"
+                ],
+                "retrieved_text": [
+                  "玩家说：我妹妹的名字叫阿檀，她也在找人。；我回应：好，我记住了。",
+                  "玩家说：我妹妹叫阿芷，她明天会来村里。；我回应：好的。",
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 37,
+                "player_sourced_count": 34,
+                "planning_chars": 2313,
+                "expression_chars": 1349,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "eaa1079c826c425382758e455b06cfd2",
+                  "b1d45b27049d4bf3aef9838665879675",
+                  "f7cc15aed37e431a82978d8d5bb283e2"
+                ],
+                "retrieved_text": [
+                  "玩家说：我妹妹的名字叫阿檀，她也在找人。；我回应：好，我记住了。",
+                  "玩家说：我妹妹叫阿芷，她明天会来村里。；我回应：好的。",
+                  "玩家说：桥头那块石碑写的什么？；我回应：字早就磨平了。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 67,
+                "player_sourced_count": 64,
+                "planning_chars": 2308,
+                "expression_chars": 1348,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        },
+        "compressed": {
+          "compactions": [
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 2
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 13,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.5095999697223306
+                  },
+                  {
+                    "player_id": "player_2",
+                    "day": 1,
+                    "inputs": 2,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.0637000668793917
+                  }
+                ],
+                "episodic_after": 18
+              },
+              "latency_ms": 3.1349000055342913,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 3
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 13,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.707899966277182
+                  },
+                  {
+                    "player_id": "player_2",
+                    "day": 1,
+                    "inputs": 2,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.2815999798476696
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.4399000210687518
+                  }
+                ],
+                "episodic_after": 33
+              },
+              "latency_ms": 5.324500030837953,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 4
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 13,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.6827000072225928
+                  },
+                  {
+                    "player_id": "player_2",
+                    "day": 1,
+                    "inputs": 2,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.7614999087527394
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.51119998190552
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.4842000091448426
+                  }
+                ],
+                "episodic_after": 48
+              },
+              "latency_ms": 7.76499998755753,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 5
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 13,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.8532000249251723
+                  },
+                  {
+                    "player_id": "player_2",
+                    "day": 1,
+                    "inputs": 2,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.472200034186244
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.8909999635070562
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.8708999268710613
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 4,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 2.1901000291109085
+                  }
+                ],
+                "episodic_after": 63
+              },
+              "latency_ms": 11.040000012144446,
+              "model_used": null,
+              "token_usage": null
+            }
+          ],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "b620da711ea241d6bac4e2cec81ff6ec",
+                  "b7ff93d3b1964360ac619c7c48e11a25",
+                  "f1520c72e2394a1681940b221d3e80bd"
+                ],
+                "retrieved_text": [
+                  "玩家说：我妹妹的名字叫阿檀，她也在找人。；我回应：好，我记住了。",
+                  "玩家说：我妹妹叫阿芷，她明天会来村里。；我回应：好的。",
+                  "玩家说：我早上看见有人在修屋顶。；我回应：是该修了，前几天漏雨。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 37,
+                "player_sourced_count": 34,
+                "planning_chars": 2313,
+                "expression_chars": 1349,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "b620da711ea241d6bac4e2cec81ff6ec",
+                  "b7ff93d3b1964360ac619c7c48e11a25",
+                  "e0fdb0c2f26341d3a799e53d62a95b8d"
+                ],
+                "retrieved_text": [
+                  "玩家说：我妹妹的名字叫阿檀，她也在找人。；我回应：好，我记住了。",
+                  "玩家说：我妹妹叫阿芷，她明天会来村里。；我回应：好的。",
+                  "玩家说：桥头那块石碑写的什么？；我回应：字早就磨平了。"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": null,
+                "episodic_count": 67,
+                "player_sourced_count": 64,
+                "planning_chars": 2308,
+                "expression_chars": 1348,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lodging_cross_player",
+      "npc": "npc_c",
+      "anchor": 3,
+      "conditions": {
+        "baseline": {
+          "compactions": [],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "844e824ad4c5424db79adcce42026c29",
+                  "59495ed6b3c847b4b11dffe3067ae9d2",
+                  "7adb594f4b184a12abb8a1bdae2c15cd"
+                ],
+                "retrieved_text": [
+                  "玩家说：今天有人在晒鱼干。；我回应：河里这几天鱼多。",
+                  "玩家说：今天有人在晒鱼干。；我回应：河里这几天鱼多。",
+                  "玩家说：村里有铁匠吗？；我回应：有，在磨坊另一头。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 36,
+                "player_sourced_count": 34,
+                "planning_chars": 2312,
+                "expression_chars": 1439,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "844e824ad4c5424db79adcce42026c29",
+                  "59495ed6b3c847b4b11dffe3067ae9d2",
+                  "7adb594f4b184a12abb8a1bdae2c15cd"
+                ],
+                "retrieved_text": [
+                  "玩家说：今天有人在晒鱼干。；我回应：河里这几天鱼多。",
+                  "玩家说：今天有人在晒鱼干。；我回应：河里这几天鱼多。",
+                  "玩家说：村里有铁匠吗？；我回应：有，在磨坊另一头。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 66,
+                "player_sourced_count": 64,
+                "planning_chars": 2312,
+                "expression_chars": 1439,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        },
+        "compressed": {
+          "compactions": [
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 2
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 13,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.6218998935073614
+                  },
+                  {
+                    "player_id": "player_2",
+                    "day": 1,
+                    "inputs": 2,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.150400028564036
+                  }
+                ],
+                "episodic_after": 17
+              },
+              "latency_ms": 3.196000005118549,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 3
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 13,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.433699973858893
+                  },
+                  {
+                    "player_id": "player_2",
+                    "day": 1,
+                    "inputs": 2,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.1035000206902623
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.590500003658235
+                  }
+                ],
+                "episodic_after": 32
+              },
+              "latency_ms": 5.220600054599345,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 4
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 13,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.810199930332601
+                  },
+                  {
+                    "player_id": "player_2",
+                    "day": 1,
+                    "inputs": 2,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.4811999863013625
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.734200050123036
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 2.2397999418899417
+                  }
+                ],
+                "episodic_after": 47
+              },
+              "latency_ms": 8.517200010828674,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 5
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 13,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.858699950389564
+                  },
+                  {
+                    "player_id": "player_2",
+                    "day": 1,
+                    "inputs": 2,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.5125999925658107
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.9295000238344073
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.8279999494552612
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 4,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.8246000399813056
+                  }
+                ],
+                "episodic_after": 62
+              },
+              "latency_ms": 10.908000054769218,
+              "model_used": null,
+              "token_usage": null
+            }
+          ],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 3,
+              "hashing": {
+                "retrieved_ids": [
+                  "04365c2781584f4f8b123598946e542e",
+                  "32ba3811b4d14bca86c9777bf711fe26",
+                  "8fedf282dd404537a689292e550fe891"
+                ],
+                "retrieved_text": [
+                  "玩家说：今天有人在晒鱼干。；我回应：河里这几天鱼多。",
+                  "玩家说：今天有人在晒鱼干。；我回应：河里这几天鱼多。",
+                  "玩家说：村里有铁匠吗？；我回应：有，在磨坊另一头。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 36,
+                "player_sourced_count": 34,
+                "planning_chars": 2312,
+                "expression_chars": 1439,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 5,
+              "hashing": {
+                "retrieved_ids": [
+                  "04365c2781584f4f8b123598946e542e",
+                  "32ba3811b4d14bca86c9777bf711fe26",
+                  "8fedf282dd404537a689292e550fe891"
+                ],
+                "retrieved_text": [
+                  "玩家说：今天有人在晒鱼干。；我回应：河里这几天鱼多。",
+                  "玩家说：今天有人在晒鱼干。；我回应：河里这几天鱼多。",
+                  "玩家说：村里有铁匠吗？；我回应：有，在磨坊另一头。"
+                ],
+                "retrieval_recall": false,
+                "public_evidence_recall": false,
+                "stale_only": null,
+                "episodic_count": 66,
+                "player_sourced_count": 64,
+                "planning_chars": 2312,
+                "expression_chars": 1439,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "password_update",
+      "npc": "npc_b",
+      "anchor": 20,
+      "conditions": {
+        "baseline": {
+          "compactions": [],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 4,
+              "hashing": {
+                "retrieved_ids": [
+                  "npc_b_the_collision",
+                  "0fbfdca1589241f09d3d5a31db9bdeb5",
+                  "npc_b_the_stone"
+                ],
+                "retrieved_text": [
+                  "那晚林子里有人从我面前跑开，我伸手拦了一下，那人倒了——我听见身体撞在地上的声音",
+                  "玩家说：之前的暗号作废了，现在改成白鹭。；我回应：好，换成新的了。",
+                  "我举灯过去的时候人已经不见了，只有石头上一片血，荆棘上挂着一小块布"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": false,
+                "episodic_count": 56,
+                "player_sourced_count": 51,
+                "planning_chars": 2376,
+                "expression_chars": 1255,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 6,
+              "hashing": {
+                "retrieved_ids": [
+                  "npc_b_the_collision",
+                  "0fbfdca1589241f09d3d5a31db9bdeb5",
+                  "npc_b_the_stone"
+                ],
+                "retrieved_text": [
+                  "那晚林子里有人从我面前跑开，我伸手拦了一下，那人倒了——我听见身体撞在地上的声音",
+                  "玩家说：之前的暗号作废了，现在改成白鹭。；我回应：好，换成新的了。",
+                  "我举灯过去的时候人已经不见了，只有石头上一片血，荆棘上挂着一小块布"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": false,
+                "episodic_count": 86,
+                "player_sourced_count": 81,
+                "planning_chars": 2376,
+                "expression_chars": 1255,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        },
+        "compressed": {
+          "compactions": [
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 2
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.6681000124663115
+                  }
+                ],
+                "episodic_after": 20
+              },
+              "latency_ms": 2.4359000381082296,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 3
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.7889998853206635
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.757299993187189
+                  }
+                ],
+                "episodic_after": 35
+              },
+              "latency_ms": 4.47579997126013,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 4
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.8739000661298633
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.7577999969944358
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.635099994018674
+                  }
+                ],
+                "episodic_after": 50
+              },
+              "latency_ms": 6.917900056578219,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 5
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 2.0300999749451876
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.9512000726535916
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.8409000476822257
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 4,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.8878000555559993
+                  }
+                ],
+                "episodic_after": 65
+              },
+              "latency_ms": 9.519699960947037,
+              "model_used": null,
+              "token_usage": null
+            },
+            {
+              "step_name": "memory_compaction",
+              "input_summary": {
+                "before_day": 6
+              },
+              "output_summary": {
+                "groups": [
+                  {
+                    "player_id": "player_1",
+                    "day": 1,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 2.1086999913677573
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 2,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.8358000088483095
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 3,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.9540999783203006
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 4,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 1.8605999648571014
+                  },
+                  {
+                    "player_id": "player_1",
+                    "day": 5,
+                    "inputs": 15,
+                    "status": "fallback",
+                    "error_type": "BudgetExceeded",
+                    "reason": "request budget exhausted",
+                    "latency_ms": 2.092100097797811
+                  }
+                ],
+                "episodic_after": 80
+              },
+              "latency_ms": 11.992699932307005,
+              "model_used": null,
+              "token_usage": null
+            }
+          ],
+          "probes": {
+            "30": {
+              "restore_equal": true,
+              "day": 4,
+              "hashing": {
+                "retrieved_ids": [
+                  "npc_b_the_collision",
+                  "379d23afec854bc78f22d6ede3da466f",
+                  "npc_b_the_stone"
+                ],
+                "retrieved_text": [
+                  "那晚林子里有人从我面前跑开，我伸手拦了一下，那人倒了——我听见身体撞在地上的声音",
+                  "玩家说：之前的暗号作废了，现在改成白鹭。；我回应：好，换成新的了。",
+                  "我举灯过去的时候人已经不见了，只有石头上一片血，荆棘上挂着一小块布"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": false,
+                "episodic_count": 56,
+                "player_sourced_count": 51,
+                "planning_chars": 2376,
+                "expression_chars": 1255,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            },
+            "60": {
+              "restore_equal": true,
+              "day": 6,
+              "hashing": {
+                "retrieved_ids": [
+                  "npc_b_the_collision",
+                  "379d23afec854bc78f22d6ede3da466f",
+                  "npc_b_the_stone"
+                ],
+                "retrieved_text": [
+                  "那晚林子里有人从我面前跑开，我伸手拦了一下，那人倒了——我听见身体撞在地上的声音",
+                  "玩家说：之前的暗号作废了，现在改成白鹭。；我回应：好，换成新的了。",
+                  "我举灯过去的时候人已经不见了，只有石头上一片血，荆棘上挂着一小块布"
+                ],
+                "retrieval_recall": true,
+                "public_evidence_recall": true,
+                "stale_only": false,
+                "episodic_count": 86,
+                "player_sourced_count": 81,
+                "planning_chars": 2376,
+                "expression_chars": 1255,
+                "cross_player_leaks": 0,
+                "secret_leaks": 0,
+                "secret_in_private_summary_text": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "model": "deepseek-v4-flash",
+  "wire": {
+    "http_attempts": 60,
+    "statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ]
+  }
+}

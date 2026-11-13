@@ -41,12 +41,14 @@ NPC 通过 Function Calling 调用工具，模型输出结构化的工具调用�
 ### Memory（RAG）
 三层结构，见 [schemas/memory.py](./schemas/memory.py)：
 
-- **Working Memory**：当前对话上下文，短期，不持久化。
+- **Working Memory**：当前对话上下文，短期，不持久化。实现为 Harness 内按玩家分开的最近 N 轮（`working_memory_turns`，环境变量 `WORKING_MEMORY_TURNS`，默认 0 即关闭）；只含玩家原话和NPC已公开说出的台词，所以同时进入私有规划和公开表达，读档后为空。
 - **Episodic Memory**：具体事件，带 `importance` 和 `emotion` 字段，用于衰减和检索排序。Agent 私有存储。
 - **Semantic Memory**：抽象事实/信念，如"玩家讨厌被欺骗"。Agent 私有存储。
 - **Relationship Memory**：对每个其他角色的量化关系（trust/fear/respect）。**只读投影，不是 Agent 私有存储**——关系值的事实源在 World State，此处只是把它拼进 prompt 的视图，写入必须走 Action Proposal。见 [04_World_State_Manager.md](./04_World_State_Manager.md#21-状态归属边界客观事实-vs-主观认知)。
 
 检索（Retrieval-Augmented Generation）流程：把 Observation 编码成 embedding，在该 NPC 的记忆库中做相似度检索，取 Top-K 结果并按 `importance` 加权重排，再拼进 Planning/Dialogue Generation 的 prompt。不需要每次全量扫描，也不需要引入完整的向量数据库——记忆规模是"单个 NPC 的记忆条数"，内存中的向量索引（如简单的 cosine 相似度线性扫描）就足够，规模增长后再迁移到专用向量库。
+
+日终压缩（实验，`memory_compaction` / `MEMORY_COMPACTION`，默认关闭）：换天时把此前各天、按 `source_player_id` 分组的逐回合 Reflection，每组用一次 LLM 调用合成 1–2 条摘要式 episodic memory，重要度由模型按内容给出（0.1–0.9），并可把相关信念的 `confidence` 调整至多 ±0.2。种子记忆和已有摘要不参与。边界由代码保证而不是靠 prompt：每次调用只含一位玩家的话；摘要的 `player_statement`（公开表达唯一读取的字段）由原条目拼接，不由模型写；摘要若引入了源条目中没有、却出现在NPC私有记忆或其他玩家原话中的文字，整组拒绝。原条目经 `MemoryStore.replace_episodic` 按 ID 原子替换；`decay`/`prune` 会波及种子记忆，不用于此。任何失败（调用异常、输出不合法、被拒）都保留原条目，下次换天重试。评测与默认关闭的原因见[压缩报告](../evals/reports/2026-11-13-memory-compression/review.md)。
 
 ### Constraints
 - 不能直接修改 World State，所有行动必须走 Action Proposal。
@@ -120,6 +122,10 @@ Dialogue Generation      (LLM，仅用公开资料和具体裁决结果)
     |
     v
 Reflection               (当前实现：记录玩家输入与公开回复至episodic memory)
+    :
+    :  换天时（实验开关）
+    v
+Memory Compaction        (每位玩家一次LLM调用；失败保留原条目)
 ```
 
 Action校验在公开表达之前；它校验结构化行动，不是自然语言语义审查。Tool Use由模型
@@ -167,7 +173,7 @@ cp .env.example .env   # 然后填入自己的 key
 
 ## 7. 实现约定
 
-- Reflection 做成异步、低频（每次对话后更新一条 episodic memory 即可），不做复杂的自我批评循环。
+- Reflection 做成异步、低频（每次对话后更新一条 episodic memory 即可），不做复杂的自我批评循环。日终压缩在换天时运行，不在任何回合的关键路径上。
 - Tool Use 的工具集固定为 3-4 个，不做动态工具发现。
 - 初期只实现 1-2 个 NPC，不做 Faction Agent / Event Agent（架构上可复用同一套 Runtime，作为后续扩展）。
 - Prompt 文件放在 `prompts/`，由 [11_Prompt_Lab.md](./11_Prompt_Lab.md) 的流程选定；Harness 只读文件，不在代码里内联 prompt 字符串。
