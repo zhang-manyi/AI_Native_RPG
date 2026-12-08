@@ -8,6 +8,15 @@
 
 场景是一起村庄失踪案。玩家通过关键选项或自由对话调查，三名 NPC 在人设与关系约束下决定说什么、隐瞒什么；线索随信任、恐惧和调查进度逐步解锁，最终提交报告进入 7 种结局之一。
 
+| | |
+|---|---|
+| ![酒馆对话与调用链](docs/images/demo_call_chain.png) | ![自由对话与关系值走势](docs/images/demo_free_dialogue.png) |
+| 关键选项触发确定性事件结算，右侧调用链列出检索、表达、反思各步耗时与 token | 自由对话：NPC 区分已知与推测，开发者面板显示本回合状态与关系值变化 |
+| ![调查报告](docs/images/demo_report.png) | ![结局](docs/images/demo_ending.png) |
+| 整理调查报告，选择最终判断 | 报告提交后进入结局，结论只依据已收集的线索 |
+
+*截图来自一局真实模型（DeepSeek）试玩录屏。*
+
 ## 亮点
 
 - **完整的 NPC Agent 链路**：Memory 检索 → Planning（含 Function Calling 工具循环）→ Action Proposal → Validator → 公开表达 → Reflection 写回记忆。每一步都写入 Trace。
